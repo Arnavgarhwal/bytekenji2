@@ -210,13 +210,14 @@ const Contact = () => {
       <AnimatePresence>
         {showEnvelope && (
           <motion.div
-            className="fixed z-[9999] pointer-events-none"
+            className="fixed z-[9999] pointer-events-none flex flex-col items-center gap-3"
             initial={{ left: "65%", top: "15%", opacity: 1 }}
             animate={{ left: "50%", top: "45%", opacity: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
             transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transform: "translate(-50%, -50%)" }}
             onAnimationComplete={() => {
-              setTimeout(() => setShowEnvelope(false), 2000);
+              setTimeout(() => setShowEnvelope(false), 3000);
             }}
           >
             <motion.div
@@ -226,6 +227,14 @@ const Contact = () => {
             >
               <Mail className="w-10 h-10 text-primary drop-shadow-lg" />
             </motion.div>
+            <motion.p
+              className="text-lg font-semibold text-primary whitespace-nowrap drop-shadow-md"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.8, duration: 0.6, ease: "easeOut" }}
+            >
+              Message Delivered! ✓
+            </motion.p>
           </motion.div>
         )}
       </AnimatePresence>
