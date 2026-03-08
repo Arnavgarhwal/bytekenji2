@@ -20,6 +20,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPigeon, setShowPigeon] = useState(false);
+  const [showEnvelope, setShowEnvelope] = useState(false);
   const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number; type: 'sparkle' | 'feather' }[]>([]);
 
   const playWhooshAndFlap = useCallback(() => {
