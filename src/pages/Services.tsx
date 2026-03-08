@@ -153,7 +153,7 @@ const Services = () => {
   const rotate2 = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen text-foreground overflow-x-hidden relative">
       <Navbar />
       
       {/* Hero Section */}

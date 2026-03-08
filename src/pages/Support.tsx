@@ -39,7 +39,7 @@ const supportOptions = [
 
 const Support = () => {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen relative">
       <Navbar />
       
       {/* Hero Section */}

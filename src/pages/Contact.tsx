@@ -187,7 +187,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen text-foreground overflow-hidden relative">
       <Navbar />
 
       {/* Flying Pigeon Animation with Sparkle Trail */}
@@ -536,7 +536,7 @@ const Contact = () => {
       </section>
 
       {/* FAQ Quick Section */}
-      <section className="py-20 bg-muted/20">
+      <section className="py-20 bg-muted/10">
         <div className="container mx-auto px-6">
           <motion.div
             className="text-center max-w-3xl mx-auto"

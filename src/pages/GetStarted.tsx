@@ -125,7 +125,7 @@ const GetStarted = () => {
   };
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div ref={containerRef} className="min-h-screen text-foreground overflow-hidden relative">
       <Navbar />
 
       {/* Hero Section */}
