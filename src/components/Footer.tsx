@@ -10,7 +10,7 @@ const XIcon = ({ className }: { className?: string }) => (
 
 const socialLinks = [
   { icon: XIcon, href: "https://x.com/DrizzlAi", label: "X" },
-  { icon: Github, href: "#", label: "GitHub" },
+  { icon: Github, href: "https://github.com/DrizzlAi", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/drizzlai/", label: "LinkedIn" },
   { icon: Instagram, href: "https://www.instagram.com/drizzlai/", label: "Instagram" },
 ];
@@ -63,6 +63,8 @@ export const Footer = () => {
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded-lg bg-secondary hover:bg-primary/20 flex items-center justify-center transition-colors group"
                   aria-label={social.label}
                 >
