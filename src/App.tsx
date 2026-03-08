@@ -70,6 +70,7 @@ const App = () => (
             <AnimatedRoutes />
           </Suspense>
           <AppointmentBooking />
+        </div>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
