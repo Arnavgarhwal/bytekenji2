@@ -214,6 +214,24 @@ export const ChatBot = () => {
           {messages.length === 0 && showGenie && (
             <div className="flex flex-col items-center py-4 animate-fade-in">
               <div className="relative">
+                {/* Smoke trail wisps */}
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-40 pointer-events-none z-0">
+                  {[...Array(6)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="absolute bottom-0 rounded-full opacity-0 animate-smoke-wisp"
+                      style={{
+                        width: 18 + i * 6,
+                        height: 18 + i * 6,
+                        left: `calc(50% - ${(18 + i * 6) / 2}px + ${(i % 2 === 0 ? -1 : 1) * (5 + i * 3)}px)`,
+                        background: `radial-gradient(circle, hsl(var(--primary) / ${0.25 - i * 0.03}) 0%, transparent 70%)`,
+                        animationDelay: `${i * 0.15}s`,
+                        filter: `blur(${6 + i * 2}px)`,
+                      }}
+                    />
+                  ))}
+                </div>
+
                 {/* Glow behind genie */}
                 <div className="absolute inset-0 bg-primary/20 rounded-full blur-[40px] animate-pulse-glow" />
                 <img

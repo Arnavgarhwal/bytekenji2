@@ -106,6 +106,12 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-8px)" },
         },
+        "smoke-wisp": {
+          "0%": { transform: "translateY(0) scale(0.5)", opacity: "0" },
+          "20%": { opacity: "0.6" },
+          "50%": { transform: "translateY(-50px) scale(1.2)", opacity: "0.3" },
+          "100%": { transform: "translateY(-90px) scale(1.8)", opacity: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -115,6 +121,7 @@ export default {
         "genie-open": "genie-open 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
         "genie-close": "genie-close 0.5s cubic-bezier(0.55, 0, 1, 0.45) forwards",
         "genie-float": "genie-float 2.5s ease-in-out infinite",
+        "smoke-wisp": "smoke-wisp 2s ease-out forwards",
       },
     },
   },
