@@ -97,6 +97,15 @@ export default {
           "70%": { transform: "scale(0.3) scaleX(0.5) translateY(50px)", opacity: "0.4", borderRadius: "40%" },
           "100%": { transform: "scale(0.05) scaleX(0.2) translateY(80px)", opacity: "0", borderRadius: "50%" },
         },
+        "sparkle-burst": {
+          "0%": { transform: "translate(-50%, -50%) scale(0)", opacity: "1" },
+          "50%": { opacity: "1" },
+          "100%": { transform: "translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1)", opacity: "0" },
+        },
+        "genie-float": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -105,6 +114,7 @@ export default {
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
         "genie-open": "genie-open 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
         "genie-close": "genie-close 0.5s cubic-bezier(0.55, 0, 1, 0.45) forwards",
+        "genie-float": "genie-float 2.5s ease-in-out infinite",
       },
     },
   },
