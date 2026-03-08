@@ -1,11 +1,13 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowLeft, Twitter, Linkedin, LinkIcon, Check } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef, useState, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
 import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { blogPosts } from "@/data/blogPosts";
+import { toast } from "sonner";
 
 const stagger = {
   hidden: {},
@@ -20,6 +22,81 @@ const fadeSlideUp = {
 const scaleReveal = {
   hidden: { opacity: 0, scale: 0.92, y: 40 },
   show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
+
+/* ─── Reading Progress Bar ─── */
+const ReadingProgressBar = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-primary/80 to-accent origin-left z-[100]"
+      style={{ scaleX }}
+    />
+  );
+};
+
+/* ─── Share Buttons ─── */
+const ShareButtons = ({ title, slug }: { title: string; slug: string }) => {
+  const [copied, setCopied] = useState(false);
+  const url = `${window.location.origin}/blog/${slug}`;
+  const encodedUrl = encodeURIComponent(url);
+  const encodedTitle = encodeURIComponent(title);
+
+  const copyLink = useCallback(() => {
+    navigator.clipboard.writeText(url);
+    setCopied(true);
+    toast.success("Link copied to clipboard!");
+    setTimeout(() => setCopied(false), 2000);
+  }, [url]);
+
+  const buttons = [
+    {
+      label: "Twitter",
+      icon: Twitter,
+      href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+      hoverClass: "hover:bg-[hsl(203,89%,53%)]/10 hover:text-[hsl(203,89%,53%)] hover:border-[hsl(203,89%,53%)]/30",
+    },
+    {
+      label: "LinkedIn",
+      icon: Linkedin,
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      hoverClass: "hover:bg-[hsl(210,80%,42%)]/10 hover:text-[hsl(210,80%,42%)] hover:border-[hsl(210,80%,42%)]/30",
+    },
+  ];
+
+  return (
+    <motion.div
+      className="flex items-center gap-3 flex-wrap"
+      variants={fadeSlideUp}
+    >
+      <span className="text-muted-foreground text-sm font-medium mr-1">Share</span>
+      {buttons.map((btn) => (
+        <motion.a
+          key={btn.label}
+          href={btn.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm text-muted-foreground text-sm transition-all duration-300 ${btn.hoverClass}`}
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <btn.icon className="w-4 h-4" />
+          {btn.label}
+        </motion.a>
+      ))}
+      <motion.button
+        onClick={copyLink}
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm text-muted-foreground text-sm transition-all duration-300 hover:bg-primary/10 hover:text-primary hover:border-primary/30"
+        whileHover={{ scale: 1.05, y: -2 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        {copied ? <Check className="w-4 h-4 text-green-500" /> : <LinkIcon className="w-4 h-4" />}
+        {copied ? "Copied!" : "Copy Link"}
+      </motion.button>
+    </motion.div>
+  );
 };
 
 const BlogDetail = () => {
@@ -43,6 +120,7 @@ const BlogDetail = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
+      <ReadingProgressBar />
       <Navbar />
 
       <section className="relative pt-24 pb-16">
@@ -96,10 +174,15 @@ const BlogDetail = () => {
           {/* Header */}
           <motion.div variants={fadeSlideUp}>
             <p className="text-muted-foreground text-sm mb-3">{post.date}</p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold mb-8 gradient-text">
+            <h1 className="font-display text-4xl md:text-5xl font-bold mb-6 gradient-text">
               {post.title}
             </h1>
           </motion.div>
+
+          {/* Share Buttons */}
+          <div className="mb-8">
+            <ShareButtons title={post.title} slug={post.slug} />
+          </div>
 
           {/* Hero Image with cinematic scale-in */}
           <motion.div
@@ -115,7 +198,6 @@ const BlogDetail = () => {
               animate={{ scale: 1 }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             />
-            {/* Film grain overlay */}
             <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjYSkiIG9wYWNpdHk9IjEiLz48L3N2Zz4=')]" />
             <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent" />
           </motion.div>
@@ -141,6 +223,18 @@ const BlogDetail = () => {
                 )}
               </motion.p>
             ))}
+          </motion.div>
+
+          {/* Bottom Share Buttons */}
+          <motion.div
+            className="mt-12 pt-8 border-t border-border/50"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <p className="text-muted-foreground text-sm mb-4">Enjoyed this article? Share it with others</p>
+            <ShareButtons title={post.title} slug={post.slug} />
           </motion.div>
 
           {/* Related Posts with 3D hover */}
@@ -178,7 +272,6 @@ const BlogDetail = () => {
                       </h4>
                       <p className="text-muted-foreground text-xs mt-1">{related.date}</p>
                     </div>
-                    {/* Hover glow */}
                     <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/[0.03] via-transparent to-transparent" />
                   </motion.div>
                 </Link>
