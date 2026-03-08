@@ -20,7 +20,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPigeon, setShowPigeon] = useState(false);
-  const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number; type: 'sparkle' | 'feather' }[]>([]);
 
   const playWhooshAndFlap = useCallback(() => {
     const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
