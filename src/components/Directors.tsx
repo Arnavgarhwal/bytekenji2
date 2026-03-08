@@ -1,6 +1,5 @@
 import { Linkedin, Instagram } from "lucide-react";
 import { TiltCard } from "./TiltCard";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 import arnavPhoto from "@/assets/arnav-garhwal.png";
 import sudarshanPhoto from "@/assets/sudarshan-nikam.png";
@@ -29,14 +28,6 @@ const directors = [
 export const Directors = () => {
   return (
     <section id="directors" className="py-32 relative overflow-hidden">
-      <Floating3DShapes shapes={[
-        { type: "rect", x: "3%", y: "15%", size: "110px", rotate: -12, opacity: 0.2 },
-        { type: "rect", x: "90%", y: "60%", size: "100px", rotate: 8, opacity: 0.18, delay: 1.5 },
-        { type: "circle", x: "88%", y: "12%", size: "70px", dashed: true, opacity: 0.2, delay: 0.5 },
-        { type: "triangle", x: "8%", y: "75%", size: "90px", opacity: 0.15, delay: 2 },
-        { type: "dot", x: "45%", y: "8%", size: "5px", opacity: 0.5 },
-        { type: "dot", x: "55%", y: "90%", size: "4px", opacity: 0.4 },
-      ]} />
       <FloatingParticles count={6} />
 
       {/* Background glow */}

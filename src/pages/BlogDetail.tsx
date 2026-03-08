@@ -5,7 +5,7 @@ import { useRef, useState, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
+
 import { blogPosts } from "@/data/blogPosts";
 import { toast } from "sonner";
 
@@ -124,13 +124,6 @@ const BlogDetail = () => {
       <Navbar />
 
       <section className="relative pt-24 pb-16">
-        <Floating3DShapes
-          shapes={[
-            { type: "rect", x: "90%", y: "8%", size: "100px", rotate: 10, opacity: 0.15 },
-            { type: "circle", x: "3%", y: "40%", size: "50px", dashed: true, opacity: 0.2, delay: 1 },
-            { type: "dot", x: "60%", y: "5%", size: "5px", opacity: 0.4 },
-          ]}
-        />
 
         {/* Cinematic background glow */}
         <div className="absolute inset-0 pointer-events-none">

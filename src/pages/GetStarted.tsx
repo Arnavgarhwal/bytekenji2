@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
+
 import { FloatingParticles } from "@/components/ParallaxBackground";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -139,14 +139,6 @@ const GetStarted = () => {
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         </motion.div>
 
-        {/* Floating 3D Shapes */}
-        <Floating3DShapes shapes={[
-          { type: "rect", x: "82%", y: "8%", size: "100px", rotate: 8, opacity: 0.2 },
-          { type: "circle", x: "6%", y: "25%", size: "70px", dashed: true, opacity: 0.25, delay: 1 },
-          { type: "rect", x: "3%", y: "55%", size: "80px", rotate: -12, opacity: 0.15, delay: 2 },
-          { type: "dot", x: "50%", y: "85%", size: "5px", opacity: 0.5 },
-          { type: "dot", x: "75%", y: "30%", size: "4px", opacity: 0.4 },
-        ]} />
         <FloatingParticles count={8} />
 
         <div className="container mx-auto px-6 relative z-10">
@@ -175,10 +167,6 @@ const GetStarted = () => {
 
       {/* Process Steps */}
       <section className="py-20 relative">
-        <Floating3DShapes shapes={[
-          { type: "triangle", x: "92%", y: "40%", size: "70px", opacity: 0.15, delay: 1.5 },
-          { type: "dot", x: "8%", y: "60%", size: "5px", opacity: 0.4 },
-        ]} />
 
         <div className="container mx-auto px-6">
           <motion.div
@@ -219,11 +207,6 @@ const GetStarted = () => {
 
       {/* Contact Form Section */}
       <section className="py-20 relative">
-        <Floating3DShapes shapes={[
-          { type: "pentagon", x: "90%", y: "20%", size: "80px", dashed: true, opacity: 0.18, delay: 1 },
-          { type: "rect", x: "2%", y: "70%", size: "90px", rotate: 10, opacity: 0.12, delay: 2 },
-          { type: "dot", x: "95%", y: "80%", size: "6px", opacity: 0.4 },
-        ]} />
 
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">

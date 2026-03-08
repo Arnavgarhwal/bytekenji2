@@ -6,7 +6,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 
 const faqs = [
@@ -35,13 +34,6 @@ const faqs = [
 export const FAQ = () => {
   return (
     <section id="faq" className="py-32 relative overflow-hidden">
-      <Floating3DShapes shapes={[
-        { type: "rect", x: "90%", y: "15%", size: "100px", rotate: -8, opacity: 0.18 },
-        { type: "pentagon", x: "5%", y: "25%", size: "80px", dashed: true, opacity: 0.2, delay: 1 },
-        { type: "dot", x: "30%", y: "80%", size: "5px", opacity: 0.45 },
-        { type: "dot", x: "75%", y: "10%", size: "4px", opacity: 0.4 },
-        { type: "circle", x: "3%", y: "75%", size: "50px", opacity: 0.15, delay: 2 },
-      ]} />
       <FloatingParticles count={6} />
 
       <div className="container mx-auto px-6 relative z-10">

@@ -1,6 +1,5 @@
 import { Globe, Palette, Code, Layers, Zap, Shield } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 
 const services = [
@@ -39,14 +38,6 @@ const services = [
 export const Services = () => {
   return (
     <section id="services" className="py-32 relative overflow-hidden">
-      <Floating3DShapes shapes={[
-        { type: "rect", x: "2%", y: "10%", size: "120px", rotate: -15, opacity: 0.2 },
-        { type: "circle", x: "90%", y: "20%", size: "80px", dashed: true, opacity: 0.25 },
-        { type: "triangle", x: "85%", y: "70%", size: "100px", opacity: 0.2, delay: 1 },
-        { type: "dot", x: "15%", y: "50%", size: "6px", opacity: 0.5 },
-        { type: "dot", x: "80%", y: "45%", size: "4px", opacity: 0.4 },
-        { type: "rect", x: "92%", y: "50%", size: "90px", rotate: 10, opacity: 0.15, delay: 2 },
-      ]} />
       <FloatingParticles count={8} />
 
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
