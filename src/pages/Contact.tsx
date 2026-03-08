@@ -228,10 +228,10 @@ const Contact = () => {
               <Mail className="w-10 h-10 text-primary drop-shadow-lg" />
             </motion.div>
             <motion.p
-              className="text-lg font-semibold text-primary whitespace-nowrap drop-shadow-md"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.8, duration: 0.6, ease: "easeOut" }}
+              className="text-2xl font-bold text-primary whitespace-nowrap drop-shadow-md"
+              initial={{ opacity: 0, y: 15, scale: 0.5 }}
+              animate={{ opacity: 1, y: 0, scale: [0.5, 1.15, 0.95, 1] }}
+              transition={{ delay: 1.8, duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
             >
               Message Delivered! ✓
             </motion.p>
