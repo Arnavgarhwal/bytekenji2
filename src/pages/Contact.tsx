@@ -328,6 +328,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="rounded-2xl border border-border/30 bg-card/30 backdrop-blur-xl p-8 shadow-xl"
             >
               <h2 className="text-3xl font-bold mb-8">Send us a message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -346,7 +347,7 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                      className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
                       placeholder="John Doe"
                     />
                   </div>
@@ -364,7 +365,7 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                      className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
                       placeholder="john@example.com"
                     />
                 </div>
@@ -382,7 +383,7 @@ const Contact = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -402,7 +403,7 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
                     placeholder="Project Inquiry"
                   />
                 </div>
@@ -421,7 +422,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm resize-none"
                     placeholder="Tell us about your project..."
                   />
                 </div>
