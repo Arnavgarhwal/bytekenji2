@@ -9,6 +9,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { AppointmentBooking } from "@/components/AppointmentBooking";
+import { StarField } from "@/components/StarField";
 
 import { PageLoader } from "@/components/PageLoader";
 
@@ -61,6 +62,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <StarField />
         <ScrollProgress />
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
