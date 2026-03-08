@@ -564,9 +564,17 @@ export const AppointmentBooking = () => {
                 placeholder={field.placeholder}
                 value={formData[field.id as keyof typeof formData]}
                 onChange={handleInputChange}
-                className="pl-10 bg-background/50 backdrop-blur-sm border-border/50 h-10"
+                className={cn(
+                  "pl-10 bg-background/50 backdrop-blur-sm h-10",
+                  errors[field.id] ? "border-destructive" : "border-border/50"
+                )}
               />
             </div>
+            {errors[field.id] && (
+              <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-destructive text-xs mt-1">
+                {errors[field.id]}
+              </motion.p>
+            )}
           </motion.div>
         ))}
       </div>
