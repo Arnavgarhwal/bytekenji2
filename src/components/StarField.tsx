@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 120;
-const PARALLAX_FACTOR = 0.15;
+const STAR_COUNT = 60;
+const PARALLAX_FACTOR = 0.12;
 
 interface Star {
   x: number;
