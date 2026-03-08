@@ -10,7 +10,7 @@ import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import arnavPhoto from "@/assets/arnav-garhwal.png";
-import vedantPhoto from "@/assets/vedant-chavan.png";
+import sudarshanPhoto from "@/assets/sudarshan-nikam.png";
 
 // Animation variants
 const fadeInUp = {
