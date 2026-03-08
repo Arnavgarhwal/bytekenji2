@@ -195,7 +195,7 @@ const Contact = () => {
             initial={{ x: "-20vw", y: "95vh", rotate: 15 }}
             animate={{ x: "110vw", y: "-20vh", rotate: 15 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 6, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
           />
         )}
       </AnimatePresence>
