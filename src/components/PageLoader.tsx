@@ -4,6 +4,10 @@ import { useEffect, useState, useCallback } from "react";
 const playStartupSound = () => {
   try {
     const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    // Resume context if suspended (browser autoplay policy)
+    if (ctx.state === "suspended") {
+      ctx.resume();
+    }
     const now = ctx.currentTime;
 
     // Master gain for overall volume
