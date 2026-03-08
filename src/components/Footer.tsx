@@ -10,7 +10,7 @@ const XIcon = ({ className }: { className?: string }) => (
 
 const socialLinks = [
   { icon: XIcon, href: "https://x.com/DrizzlAi", label: "X" },
-  { icon: Github, href: "#", label: "GitHub" },
+  { icon: Github, href: "https://github.com/DrizzlAi", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/drizzlai/", label: "LinkedIn" },
   { icon: Instagram, href: "https://www.instagram.com/drizzlai/", label: "Instagram" },
 ];
