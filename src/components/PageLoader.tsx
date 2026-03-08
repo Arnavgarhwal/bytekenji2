@@ -104,7 +104,10 @@ export const PageLoader = () => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setShowLoader(false), 400);
+          setTimeout(() => {
+            sessionStorage.setItem("drizzl-loaded", "1");
+            setShowLoader(false);
+          }, 400);
           return 100;
         }
         // Accelerating progress
