@@ -7,6 +7,7 @@ import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { VideoTestimonials } from "@/components/VideoTestimonials";
+import sudarshanNikam from "@/assets/sudarshan-nikam.png";
 
 // Animation variants
 const fadeInUp = {
@@ -60,43 +61,13 @@ import { projects, getFeaturedProjects } from "@/data/projects";
 // Categories for filter
 const categories = ["All", "Web App", "Website", "Web Design", "UI/UX Design", "Brand Identity", "App Development"];
 
-// Testimonials - Extended for infinite scroll
+// Testimonials
 const testimonials = [
   {
-    quote: "DrizzlAi transformed our digital presence completely. The attention to detail and creativity exceeded our expectations.",
-    author: "Sarah Johnson",
-    role: "CEO, TechFlow",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "Working with DrizzlAi was a game-changer for our business. They delivered a stunning e-commerce platform that our customers love.",
-    author: "Michael Chen",
-    role: "Founder, Luxe Fashion",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "The team's expertise in mobile design helped us create an app that users genuinely enjoy using every day.",
-    author: "Emily Rodriguez",
-    role: "Product Lead, Mindful",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "Exceptional work on our brand identity. DrizzlAi captured our vision perfectly and delivered beyond expectations.",
-    author: "David Park",
-    role: "Marketing Director, Nexus",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "The website they built for us has significantly increased our conversion rates. Highly recommend their services!",
-    author: "Lisa Thompson",
-    role: "COO, GrowthLab",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "Professional, creative, and incredibly responsive. DrizzlAi is our go-to partner for all digital projects.",
-    author: "James Wilson",
-    role: "CTO, InnovateTech",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+    quote: "DrizzlAi brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
+    author: "Sudarshan Mohan Nikam",
+    role: "CEO & Founder, Linecraft Studios",
+    image: sudarshanNikam,
   },
 ];
 
@@ -337,70 +308,30 @@ const Work = () => {
           </div>
         </div>
 
-        {/* Infinite Scrolling Carousel - Row 1 (Left to Right) */}
-        <div className="relative mb-8">
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="flex gap-6"
-          >
-            {[...testimonials, ...testimonials].map((testimonial, index) => (
-              <motion.div
-                key={`row1-${index}`}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="flex-shrink-0 w-[400px] bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 hover:border-primary/30 transition-all cursor-pointer group"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <img 
-                    src={testimonial.image} 
-                    alt={testimonial.author}
-                    className="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
-                  />
-                  <div>
-                    <div className="font-semibold text-foreground">{testimonial.author}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                  </div>
+        {/* Single Testimonial Card */}
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:border-primary/30 transition-all group"
+            >
+              <div className="flex items-center gap-5 mb-6">
+                <img 
+                  src={testimonials[0].image} 
+                  alt={testimonials[0].author}
+                  className="w-16 h-16 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
+                />
+                <div>
+                  <div className="font-semibold text-lg text-foreground">{testimonials[0].author}</div>
+                  <div className="text-sm text-muted-foreground">{testimonials[0].role}</div>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">"{testimonial.quote}"</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Infinite Scrolling Carousel - Row 2 (Right to Left) */}
-        <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          
-          <motion.div
-            animate={{ x: ["-50%", "0%"] }}
-            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-            className="flex gap-6"
-          >
-            {[...testimonials.slice(3), ...testimonials.slice(0, 3), ...testimonials.slice(3), ...testimonials.slice(0, 3)].map((testimonial, index) => (
-              <motion.div
-                key={`row2-${index}`}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="flex-shrink-0 w-[400px] bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 hover:border-primary/30 transition-all cursor-pointer group"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <img 
-                    src={testimonial.image} 
-                    alt={testimonial.author}
-                    className="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
-                  />
-                  <div>
-                    <div className="font-semibold text-foreground">{testimonial.author}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                  </div>
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">"{testimonial.quote}"</p>
-              </motion.div>
-            ))}
-          </motion.div>
+              </div>
+              <p className="text-muted-foreground text-base leading-relaxed">"{testimonials[0].quote}"</p>
+            </motion.div>
+          </div>
         </div>
       </AnimatedSection>
 
