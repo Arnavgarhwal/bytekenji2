@@ -47,6 +47,7 @@ export const StarField = () => {
   const starsRef = useRef<Star[]>([]);
   const shootingRef = useRef<ShootingStar[]>([]);
   const rafRef = useRef<number>(0);
+  const scrollYRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
