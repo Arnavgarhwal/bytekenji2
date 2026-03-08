@@ -146,19 +146,37 @@ const Contact = () => {
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
       <Navbar />
 
-      {/* Flying Pigeon Animation */}
+      {/* Flying Pigeon Animation with Sparkle Trail */}
       <AnimatePresence>
         {showPigeon && (
           <motion.img
             src={pigeonImg}
             alt="Pigeon delivering message"
-            className="fixed z-[9999] w-28 h-28 pointer-events-none"
-            initial={{ x: "-10vw", y: "80vh", rotate: -15 }}
-            animate={{ x: "110vw", y: "-10vh", rotate: -15 }}
+            className="fixed z-[9999] w-44 h-44 pointer-events-none"
+            style={{ scaleX: -1 }}
+            initial={{ x: "-15vw", y: "85vh", rotate: 15 }}
+            animate={{ x: "110vw", y: "-15vh", rotate: 15 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 3.5, ease: "easeInOut" }}
           />
         )}
+      </AnimatePresence>
+
+      {/* Sparkle / Feather Trail */}
+      <AnimatePresence>
+        {sparkles.map((s) => (
+          <motion.div
+            key={s.id}
+            className="fixed z-[9998] pointer-events-none"
+            style={{ left: `${s.x}%`, top: `${s.y}%` }}
+            initial={{ opacity: 1, scale: 1 }}
+            animate={{ opacity: 0, scale: 0, y: 30 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+          >
+            <span className="text-primary text-lg">✦</span>
+          </motion.div>
+        ))}
       </AnimatePresence>
 
       {/* Hero Section */}
