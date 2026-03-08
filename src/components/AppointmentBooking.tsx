@@ -306,7 +306,8 @@ export const AppointmentBooking = () => {
   const handleSubmit = async () => {
     if (!validateStep3()) return;
     setIsSubmitting(true);
-    const consultationLabel = consultationType?.label || formData.consultationType;
+    const ct = consultationTypes.find((c) => c.id === formData.consultationType);
+    const consultationLabel = ct?.label || formData.consultationType;
 
     try {
       const { error } = await supabase.functions.invoke("discord-notify", {
