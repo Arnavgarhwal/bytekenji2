@@ -443,32 +443,30 @@ export const AppointmentBooking = () => {
                 </div>
               </motion.div>
             </div>
-            <div className="flex gap-3 mt-6">
-              <Button variant="outline" onClick={() => setStep(2)} className="flex-1 bg-background/50 backdrop-blur-sm">
+            <div className="flex gap-3 mt-6 relative z-50">
+              <Button variant="outline" onClick={() => setStep(2)} className="flex-1 bg-background/50 backdrop-blur-sm" type="button">
                 Back
               </Button>
-              <motion.div className="flex-1">
-                <Button 
-                  onClick={handleSubmit} 
-                  className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 shadow-[0_0_30px_hsl(var(--primary)/0.4)]"
-                  disabled={!formData.name || !formData.email || isSubmitting}
-                  
-                >
-                  {isSubmitting ? (
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                    >
-                      <Sparkles className="w-5 h-5" />
-                    </motion.div>
-                  ) : (
-                    <>
-                      <Video className="w-4 h-4 mr-2" />
-                      Book Call
-                    </>
-                  )}
-                </Button>
-              </motion.div>
+              <Button 
+                onClick={handleSubmit} 
+                className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90 shadow-[0_0_30px_hsl(var(--primary)/0.4)]"
+                disabled={!formData.name || !formData.email || isSubmitting}
+                type="button"
+              >
+                {isSubmitting ? (
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                  >
+                    <Sparkles className="w-5 h-5" />
+                  </motion.div>
+                ) : (
+                  <>
+                    <Video className="w-4 h-4 mr-2" />
+                    Book Call
+                  </>
+                )}
+              </Button>
             </div>
           </motion.div>
         );
