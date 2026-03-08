@@ -122,13 +122,13 @@ const CircularClockPicker = ({
         {(() => {
           const idx = items.indexOf(selectedValue);
           if (idx === -1) return null;
-          const angle = (idx / items.length) * 360 - 90;
-          const rad = (angle * Math.PI) / 180;
+          // Each number is spaced evenly. 12 o'clock = 0°, so offset by -90 from unit circle then convert
+          const angleDeg = (idx / items.length) * 360;
           return (
             <motion.div
               className="absolute top-1/2 left-1/2 origin-left h-0.5 bg-primary z-[5]"
               style={{ width: "36%" }}
-              animate={{ rotate: angle + 90 }}
+              animate={{ rotate: angleDeg - 90 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
               initial={false}
             />
