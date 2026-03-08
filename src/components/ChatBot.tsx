@@ -183,9 +183,45 @@ export const ChatBot = () => {
       {/* Floating Button + Sparkles */}
       <div className="fixed bottom-16 right-6 z-50">
         <SparkleParticles active={showSparkles} />
+
+        {/* Genie Intro - appears above button before chat opens */}
+        {showGenieIntro && (
+          <div className="absolute bottom-16 right-0 flex flex-col items-center animate-genie-intro pointer-events-none">
+            <div className="relative">
+              {/* Smoke wisps */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-48 pointer-events-none z-0">
+                {[...Array(8)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="absolute bottom-0 rounded-full opacity-0 animate-smoke-wisp"
+                    style={{
+                      width: 20 + i * 7,
+                      height: 20 + i * 7,
+                      left: `calc(50% - ${(20 + i * 7) / 2}px + ${(i % 2 === 0 ? -1 : 1) * (8 + i * 4)}px)`,
+                      background: `radial-gradient(circle, hsl(var(--primary) / ${0.35 - i * 0.03}) 0%, transparent 70%)`,
+                      animationDelay: `${i * 0.1}s`,
+                      filter: `blur(${5 + i * 2}px)`,
+                    }}
+                  />
+                ))}
+              </div>
+              {/* Glow */}
+              <div className="absolute inset-0 bg-primary/30 rounded-full blur-[50px] animate-pulse-glow" />
+              <img
+                src={genieImg}
+                alt="Genie"
+                className="w-36 h-36 object-contain relative z-10 drop-shadow-[0_0_25px_hsl(var(--primary)/0.5)]"
+              />
+              <Sparkles className="absolute -top-2 -right-2 w-5 h-5 text-primary animate-pulse-glow" />
+              <Sparkles className="absolute top-8 -left-4 w-4 h-4 text-accent animate-pulse-glow" style={{ animationDelay: "0.3s" }} />
+              <Sparkles className="absolute -bottom-2 right-4 w-4 h-4 text-primary animate-pulse-glow" style={{ animationDelay: "0.7s" }} />
+            </div>
+          </div>
+        )}
+
         <button
           onClick={handleOpen}
-          className={`relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/40 ${isOpen ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
+          className={`relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/40 ${isOpen || showGenieIntro ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
           aria-label="Open chat"
         >
           <MessageCircle className="w-6 h-6 text-primary-foreground" />
