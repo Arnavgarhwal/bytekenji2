@@ -21,8 +21,8 @@ const directors = [
     post: "Chief Technology Officer",
     badge: "Co-Founder",
     image: vedantPhoto,
-    linkedin: "https://www.linkedin.com/in/vedantchavan0501",
-    instagram: "https://www.instagram.com/vedant_0501/",
+    linkedin: "https://www.linkedin.com/in/sudarshan-nikam/",
+    instagram: "https://www.instagram.com/its.sudarshan_/",
   },
 ];
 
