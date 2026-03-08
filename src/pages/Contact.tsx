@@ -22,55 +22,88 @@ const Contact = () => {
   const [showPigeon, setShowPigeon] = useState(false);
   const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number }[]>([]);
 
-  const playWhoosh = useCallback(() => {
+  const playWhooshAndFlap = useCallback(() => {
     const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-    const duration = 2.5;
-    const bufferSize = ctx.sampleRate * duration;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
+    const duration = 5.5;
+
+    // Layer 1: Smooth wind whoosh with Doppler sweep
+    const whooshLen = ctx.sampleRate * duration;
+    const whooshBuf = ctx.createBuffer(1, whooshLen, ctx.sampleRate);
+    const whooshData = whooshBuf.getChannelData(0);
+    for (let i = 0; i < whooshLen; i++) {
       const t = i / ctx.sampleRate;
-      const envelope = Math.sin((t / duration) * Math.PI) * 0.3;
-      data[i] = (Math.random() * 2 - 1) * envelope;
+      const env = Math.pow(Math.sin((t / duration) * Math.PI), 1.5) * 0.25;
+      whooshData[i] = (Math.random() * 2 - 1) * env;
     }
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    const bandpass = ctx.createBiquadFilter();
-    bandpass.type = "bandpass";
-    bandpass.frequency.setValueAtTime(300, ctx.currentTime);
-    bandpass.frequency.linearRampToValueAtTime(1200, ctx.currentTime + duration * 0.4);
-    bandpass.frequency.linearRampToValueAtTime(400, ctx.currentTime + duration);
-    bandpass.Q.value = 0.5;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.3);
-    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + duration);
-    source.connect(bandpass).connect(gain).connect(ctx.destination);
-    source.start();
-    source.onended = () => ctx.close();
+    const whooshSrc = ctx.createBufferSource();
+    whooshSrc.buffer = whooshBuf;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(400, ctx.currentTime);
+    lp.frequency.linearRampToValueAtTime(1800, ctx.currentTime + duration * 0.35);
+    lp.frequency.linearRampToValueAtTime(600, ctx.currentTime + duration);
+    lp.Q.value = 0.8;
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 150;
+    const whooshGain = ctx.createGain();
+    whooshGain.gain.setValueAtTime(0, ctx.currentTime);
+    whooshGain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 0.5);
+    whooshGain.gain.setValueAtTime(0.12, ctx.currentTime + duration * 0.7);
+    whooshGain.gain.linearRampToValueAtTime(0, ctx.currentTime + duration);
+    whooshSrc.connect(lp).connect(hp).connect(whooshGain).connect(ctx.destination);
+    whooshSrc.start();
+
+    // Layer 2: Wing flapping – rhythmic noise bursts
+    const flapRate = 5;
+    const flapCount = Math.floor(duration * flapRate);
+    for (let f = 0; f < flapCount; f++) {
+      const flapTime = f / flapRate;
+      const flapDur = 0.08;
+      const flapLen = Math.floor(ctx.sampleRate * flapDur);
+      const flapBuf = ctx.createBuffer(1, flapLen, ctx.sampleRate);
+      const flapData = flapBuf.getChannelData(0);
+      for (let i = 0; i < flapLen; i++) {
+        const t = i / flapLen;
+        const env = Math.sin(t * Math.PI) * 0.6;
+        flapData[i] = (Math.random() * 2 - 1) * env;
+      }
+      const flapSrc = ctx.createBufferSource();
+      flapSrc.buffer = flapBuf;
+      const flapBp = ctx.createBiquadFilter();
+      flapBp.type = "bandpass";
+      flapBp.frequency.value = 800 + Math.random() * 400;
+      flapBp.Q.value = 1.2;
+      const progress = flapTime / duration;
+      const vol = Math.sin(progress * Math.PI) * 0.08;
+      const flapGain = ctx.createGain();
+      flapGain.gain.value = vol;
+      flapSrc.connect(flapBp).connect(flapGain).connect(ctx.destination);
+      flapSrc.start(ctx.currentTime + flapTime);
+    }
+
+    whooshSrc.onended = () => ctx.close();
   }, []);
 
   const triggerPigeon = useCallback(() => {
     setShowPigeon(true);
     setSparkles([]);
-    playWhoosh();
+    playWhooshAndFlap();
     const startTime = Date.now();
-    const totalDuration = 3500;
-    // Generate sparkles along the pigeon's diagonal path
+    const totalDuration = 6000;
     const sparkleInterval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progress = elapsed / totalDuration;
-      // Pigeon goes from bottom-left to top-right
-      const x = progress * 110 + (Math.random() - 0.5) * 8;
-      const y = 85 - progress * 100 + (Math.random() - 0.5) * 8;
+      const x = progress * 120 - 5 + (Math.random() - 0.5) * 6;
+      const y = 95 - progress * 110 + (Math.random() - 0.5) * 6;
       setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y }]);
-    }, 100);
+    }, 90);
     setTimeout(() => {
       clearInterval(sparkleInterval);
       setShowPigeon(false);
       setTimeout(() => setSparkles([]), 1500);
     }, totalDuration);
-  }, [playWhoosh]);
+  }, [playWhooshAndFlap]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
