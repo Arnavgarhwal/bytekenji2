@@ -482,7 +482,7 @@ export const AppointmentBooking = () => {
       {/* Floating Book Button */}
       <motion.button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-32 right-6 z-40 flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium rounded-full shadow-lg shadow-primary/30"
+        className="fixed bottom-32 right-6 z-[45] flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium rounded-full shadow-lg shadow-primary/30"
         whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(var(--primary), 0.4)" }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 20 }}
