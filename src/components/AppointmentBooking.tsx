@@ -437,6 +437,11 @@ export const AppointmentBooking = () => {
           <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
         </div>
       </motion.button>
+      {errors.date && (
+        <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-destructive text-xs mt-1 ml-1">
+          {errors.date}
+        </motion.p>
+      )}
 
       {/* Preferred Time */}
       <motion.button
