@@ -7,6 +7,72 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
+/* ─── Magical Genie Entry Sound ─── */
+const playGenieSound = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const now = ctx.currentTime;
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.18, now);
+    master.gain.linearRampToValueAtTime(0.0, now + 2.5);
+    master.connect(ctx.destination);
+
+    // Mystical rising tone
+    const rise = ctx.createOscillator();
+    const riseGain = ctx.createGain();
+    rise.type = "sine";
+    rise.frequency.setValueAtTime(220, now);
+    rise.frequency.exponentialRampToValueAtTime(880, now + 1.2);
+    riseGain.gain.setValueAtTime(0, now);
+    riseGain.gain.linearRampToValueAtTime(0.25, now + 0.3);
+    riseGain.gain.linearRampToValueAtTime(0, now + 2);
+    rise.connect(riseGain);
+    riseGain.connect(master);
+    rise.start(now);
+    rise.stop(now + 2);
+
+    // Sparkle chime notes
+    [659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      const t = now + 0.2 + i * 0.25;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.2, t + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(t);
+      osc.stop(t + 0.6);
+    });
+
+    // Soft whoosh
+    const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(800, now);
+    filter.frequency.exponentialRampToValueAtTime(2500, now + 0.8);
+    filter.Q.setValueAtTime(2, now);
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0, now);
+    nGain.gain.linearRampToValueAtTime(0.06, now + 0.15);
+    nGain.gain.linearRampToValueAtTime(0, now + 1.2);
+    noise.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(master);
+    noise.start(now);
+    noise.stop(now + 1.2);
+
+    setTimeout(() => ctx.close(), 3000);
+  } catch (e) {}
+};
+
 /* ─── Sparkle Particle Burst ─── */
 const SparkleParticles = ({ active }: { active: boolean }) => {
   if (!active) return null;
@@ -54,6 +120,9 @@ export const ChatBot = () => {
   const handleOpen = () => {
     setShowSparkles(true);
     setTimeout(() => setShowSparkles(false), 800);
+
+    // Play magical entry sound
+    playGenieSound();
 
     // Step 1: Show genie floating above button
     setShowGenieIntro(true);
