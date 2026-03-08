@@ -250,12 +250,42 @@ export const AppointmentBooking = () => {
     timezone: "Asia/Kolkata",
   });
 
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear error on change
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handleSelectChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const validateStep2 = () => {
+    const errs: Record<string, string> = {};
+    if (!formData.date) errs.date = "Please select a date";
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const validateStep3 = () => {
+    const errs: Record<string, string> = {};
+    if (!formData.name.trim()) errs.name = "Name is required";
+    else if (formData.name.trim().length < 2) errs.name = "Name must be at least 2 characters";
+    else if (formData.name.trim().length > 100) errs.name = "Name must be under 100 characters";
+
+    if (!formData.email.trim()) errs.email = "Email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) errs.email = "Please enter a valid email address";
+
+    if (formData.phone.trim() && !/^[+]?[\d\s()-]{7,20}$/.test(formData.phone.trim())) {
+      errs.phone = "Please enter a valid phone number";
+    }
+
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
   };
 
   const getFormattedTime = () => `${formData.hour}:${formData.minute} ${formData.period}`;
