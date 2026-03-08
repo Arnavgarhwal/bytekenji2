@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const STAR_COUNT = 80;
+const PARALLAX_FACTOR = 0.15; // how much stars shift per scroll pixel
 
 interface Star {
   x: number;
@@ -46,6 +47,7 @@ export const StarField = () => {
   const starsRef = useRef<Star[]>([]);
   const shootingRef = useRef<ShootingStar[]>([]);
   const rafRef = useRef<number>(0);
+  const scrollYRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -59,6 +61,9 @@ export const StarField = () => {
     };
     resize();
     window.addEventListener("resize", resize);
+
+    const onScroll = () => { scrollYRef.current = window.scrollY; };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     starsRef.current = Array.from({ length: STAR_COUNT }, () => ({
       x: Math.random() * canvas.width,
@@ -86,8 +91,12 @@ export const StarField = () => {
           star.x = Math.random() * canvas.width;
         }
 
+        // Apply parallax offset based on star depth (size = depth)
+        const depthFactor = star.size / 2.2; // smaller stars shift less
+        const parallaxY = scrollYRef.current * PARALLAX_FACTOR * depthFactor;
+
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y - parallaxY, star.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(180, 230, 255, ${alpha})`;
         ctx.shadowBlur = star.size * 4;
         ctx.shadowColor = `rgba(0, 210, 255, ${alpha * 0.5})`;
@@ -150,6 +159,7 @@ export const StarField = () => {
     return () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
