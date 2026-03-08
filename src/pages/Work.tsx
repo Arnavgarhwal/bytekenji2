@@ -60,43 +60,13 @@ import { projects, getFeaturedProjects } from "@/data/projects";
 // Categories for filter
 const categories = ["All", "Web App", "Website", "Web Design", "UI/UX Design", "Brand Identity", "App Development"];
 
-// Testimonials - Extended for infinite scroll
+// Testimonials
 const testimonials = [
   {
-    quote: "DrizzlAi transformed our digital presence completely. The attention to detail and creativity exceeded our expectations.",
-    author: "Sarah Johnson",
-    role: "CEO, TechFlow",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "Working with DrizzlAi was a game-changer for our business. They delivered a stunning e-commerce platform that our customers love.",
-    author: "Michael Chen",
-    role: "Founder, Luxe Fashion",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "The team's expertise in mobile design helped us create an app that users genuinely enjoy using every day.",
-    author: "Emily Rodriguez",
-    role: "Product Lead, Mindful",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "Exceptional work on our brand identity. DrizzlAi captured our vision perfectly and delivered beyond expectations.",
-    author: "David Park",
-    role: "Marketing Director, Nexus",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "The website they built for us has significantly increased our conversion rates. Highly recommend their services!",
-    author: "Lisa Thompson",
-    role: "COO, GrowthLab",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
-  },
-  {
-    quote: "Professional, creative, and incredibly responsive. DrizzlAi is our go-to partner for all digital projects.",
-    author: "James Wilson",
-    role: "CTO, InnovateTech",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+    quote: "DrizzlAi brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
+    author: "Sudarshan Mohan Nikam",
+    role: "CEO & Founder, Linecraft Studios",
+    image: sudarshanNikam,
   },
 ];
 
