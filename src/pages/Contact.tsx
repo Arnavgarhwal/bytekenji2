@@ -52,20 +52,24 @@ const Contact = () => {
 
   const triggerPigeon = useCallback(() => {
     setShowPigeon(true);
+    setSparkles([]);
     playWhoosh();
-    // Generate sparkle trail
+    const startTime = Date.now();
+    const totalDuration = 3500;
+    // Generate sparkles along the pigeon's diagonal path
     const sparkleInterval = setInterval(() => {
-      setSparkles(prev => [...prev, {
-        id: Date.now() + Math.random(),
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-      }]);
-    }, 120);
+      const elapsed = Date.now() - startTime;
+      const progress = elapsed / totalDuration;
+      // Pigeon goes from bottom-left to top-right
+      const x = progress * 110 + (Math.random() - 0.5) * 8;
+      const y = 85 - progress * 100 + (Math.random() - 0.5) * 8;
+      setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y }]);
+    }, 100);
     setTimeout(() => {
       clearInterval(sparkleInterval);
       setShowPigeon(false);
       setTimeout(() => setSparkles([]), 1500);
-    }, 3500);
+    }, totalDuration);
   }, [playWhoosh]);
 
   const handleSubmit = async (e: React.FormEvent) => {
