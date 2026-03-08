@@ -177,16 +177,6 @@ const Blog = () => {
 
       {/* ── Cinematic Hero ── */}
       <section ref={heroRef} className="relative pt-28 pb-20">
-        <Floating3DShapes
-          shapes={[
-            { type: "rect", x: "90%", y: "8%", size: "120px", rotate: 12, opacity: 0.12 },
-            { type: "circle", x: "4%", y: "25%", size: "80px", dashed: true, opacity: 0.15, delay: 0.5 },
-            { type: "triangle", x: "85%", y: "70%", size: "90px", opacity: 0.1, delay: 1.5 },
-            { type: "pentagon", x: "8%", y: "80%", size: "70px", dashed: true, opacity: 0.12, delay: 2 },
-            { type: "dot", x: "50%", y: "5%", size: "5px", opacity: 0.5 },
-            { type: "dot", x: "30%", y: "90%", size: "4px", opacity: 0.3, delay: 1 },
-          ]}
-        />
         <FloatingParticles count={8} />
 
         {/* Background cinematic glow */}
