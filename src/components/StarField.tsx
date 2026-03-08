@@ -86,8 +86,16 @@ export const StarField = () => {
     }));
 
     let lastShootingSpawn = 0;
+    let isVisible = true;
+
+    const onVisibility = () => {
+      isVisible = !document.hidden;
+      if (isVisible) rafRef.current = requestAnimationFrame(animate);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     const animate = (time: number) => {
+      if (!isVisible) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // === Static stars ===
