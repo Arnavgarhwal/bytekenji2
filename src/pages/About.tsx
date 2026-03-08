@@ -128,7 +128,7 @@ const team = [
   {
     name: "Sudarshan Mohon Nikam",
     role: "CTO & Co-Founder",
-    image: vedantPhoto,
+    image: sudarshanPhoto,
     linkedin: "https://www.linkedin.com/in/vedantchavan0501",
   },
 ];

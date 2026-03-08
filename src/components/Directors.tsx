@@ -20,7 +20,7 @@ const directors = [
     role: "CTO & Director",
     post: "Chief Technology Officer",
     badge: "Co-Founder",
-    image: vedantPhoto,
+    image: sudarshanPhoto,
     linkedin: "https://www.linkedin.com/in/sudarshan-nikam/",
     instagram: "https://www.instagram.com/its.sudarshan_/",
   },
