@@ -111,10 +111,9 @@ const drizzlaiSolutions = [
 
 // Timeline data
 const timeline = [
-{ year: "2022", title: "The Beginning", description: "DrizzlAi was founded in Mumbai with a vision to transform digital experiences." },
-{ year: "2023", title: "Growing Strong", description: "Expanded our team and completed 25+ successful projects for clients across India." },
-{ year: "2024", title: "Innovation Leap", description: "Launched AI-powered design tools and partnered with global brands." },
-{ year: "2025", title: "The Future", description: "Scaling globally while maintaining our commitment to quality and innovation." }];
+{ year: "2024", title: "The Beginning", description: "DrizzlAi was founded in Mumbai with a vision to transform digital experiences." },
+{ year: "2025", title: "Growing Strong", description: "Expanded our team and completed 25+ successful projects for clients across India." },
+{ year: "2026", title: "The Future", description: "Scaling globally while maintaining our commitment to quality and innovation." }];
 
 
 // Team data
