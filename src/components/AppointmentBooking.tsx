@@ -62,6 +62,7 @@ export const AppointmentBooking = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
