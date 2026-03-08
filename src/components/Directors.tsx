@@ -3,7 +3,7 @@ import { TiltCard } from "./TiltCard";
 import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 import arnavPhoto from "@/assets/arnav-garhwal.png";
-import vedantPhoto from "@/assets/vedant-chavan.png";
+import sudarshanPhoto from "@/assets/sudarshan-nikam.png";
 
 const directors = [
   {
@@ -20,7 +20,7 @@ const directors = [
     role: "CTO & Director",
     post: "Chief Technology Officer",
     badge: "Co-Founder",
-    image: vedantPhoto,
+    image: sudarshanPhoto,
     linkedin: "https://www.linkedin.com/in/sudarshan-nikam/",
     instagram: "https://www.instagram.com/its.sudarshan_/",
   },
