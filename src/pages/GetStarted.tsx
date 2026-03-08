@@ -207,11 +207,6 @@ const GetStarted = () => {
 
       {/* Contact Form Section */}
       <section className="py-20 relative">
-        <Floating3DShapes shapes={[
-          { type: "pentagon", x: "90%", y: "20%", size: "80px", dashed: true, opacity: 0.18, delay: 1 },
-          { type: "rect", x: "2%", y: "70%", size: "90px", rotate: 10, opacity: 0.12, delay: 2 },
-          { type: "dot", x: "95%", y: "80%", size: "6px", opacity: 0.4 },
-        ]} />
 
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">

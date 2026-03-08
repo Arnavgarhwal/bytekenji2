@@ -224,14 +224,6 @@ const Blog = () => {
 
       {/* ── Latest Stories Grid ── */}
       <section className="py-20 relative">
-        <Floating3DShapes
-          shapes={[
-            { type: "rect", x: "92%", y: "15%", size: "100px", rotate: -8, opacity: 0.1, delay: 0.5 },
-            { type: "circle", x: "3%", y: "50%", size: "60px", opacity: 0.12, delay: 1 },
-            { type: "dot", x: "45%", y: "85%", size: "5px", opacity: 0.4 },
-            { type: "triangle", x: "88%", y: "75%", size: "70px", dashed: true, opacity: 0.1, delay: 2 },
-          ]}
-        />
         <FloatingParticles count={5} />
 
         {/* Section glow */}
