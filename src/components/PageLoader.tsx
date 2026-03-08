@@ -98,6 +98,19 @@ export const PageLoader = () => {
   const hasLoaded = sessionStorage.getItem("drizzl-loaded");
   const [showLoader, setShowLoader] = useState(!hasLoaded);
 
+  // If already loaded once this session, show a minimal spinner instead
+  if (hasLoaded) {
+    return (
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background">
+        <motion.div
+          className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+        />
+      </div>
+    );
+  }
+
   // Play sound on mount (first visit only)
   useEffect(() => {
     if (!hasLoaded) playStartupSound();
