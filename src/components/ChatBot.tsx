@@ -121,6 +121,9 @@ export const ChatBot = () => {
     setShowSparkles(true);
     setTimeout(() => setShowSparkles(false), 800);
 
+    // Play magical entry sound
+    playGenieSound();
+
     // Step 1: Show genie floating above button
     setShowGenieIntro(true);
 
