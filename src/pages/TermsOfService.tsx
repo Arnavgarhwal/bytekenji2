@@ -21,7 +21,7 @@ const TermsOfService = () => {
                 Terms of <span className="gradient-text">Service</span>
               </h1>
               <p className="text-muted-foreground text-lg">
-                Last updated: December 2024
+                Last updated: January 2026
               </p>
             </div>
           </ScrollReveal>
