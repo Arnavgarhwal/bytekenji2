@@ -20,6 +20,53 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPigeon, setShowPigeon] = useState(false);
+  const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number }[]>([]);
+
+  const playWhoosh = useCallback(() => {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const duration = 2.5;
+    const bufferSize = ctx.sampleRate * duration;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const t = i / ctx.sampleRate;
+      const envelope = Math.sin((t / duration) * Math.PI) * 0.3;
+      data[i] = (Math.random() * 2 - 1) * envelope;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const bandpass = ctx.createBiquadFilter();
+    bandpass.type = "bandpass";
+    bandpass.frequency.setValueAtTime(300, ctx.currentTime);
+    bandpass.frequency.linearRampToValueAtTime(1200, ctx.currentTime + duration * 0.4);
+    bandpass.frequency.linearRampToValueAtTime(400, ctx.currentTime + duration);
+    bandpass.Q.value = 0.5;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.3);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + duration);
+    source.connect(bandpass).connect(gain).connect(ctx.destination);
+    source.start();
+    source.onended = () => ctx.close();
+  }, []);
+
+  const triggerPigeon = useCallback(() => {
+    setShowPigeon(true);
+    playWhoosh();
+    // Generate sparkle trail
+    const sparkleInterval = setInterval(() => {
+      setSparkles(prev => [...prev, {
+        id: Date.now() + Math.random(),
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+      }]);
+    }, 120);
+    setTimeout(() => {
+      clearInterval(sparkleInterval);
+      setShowPigeon(false);
+      setTimeout(() => setSparkles([]), 1500);
+    }, 3500);
+  }, [playWhoosh]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
