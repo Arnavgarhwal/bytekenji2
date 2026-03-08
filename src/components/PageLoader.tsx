@@ -91,11 +91,12 @@ const playStartupSound = () => {
 
 export const PageLoader = () => {
   const [progress, setProgress] = useState(0);
-  const [showLoader, setShowLoader] = useState(true);
+  const hasLoaded = sessionStorage.getItem("drizzl-loaded");
+  const [showLoader, setShowLoader] = useState(!hasLoaded);
 
-  // Play sound on mount
+  // Play sound on mount (first visit only)
   useEffect(() => {
-    playStartupSound();
+    if (!hasLoaded) playStartupSound();
   }, []);
 
   useEffect(() => {
