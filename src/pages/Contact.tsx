@@ -328,7 +328,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-2xl border border-border/30 bg-card/30 backdrop-blur-xl p-8 shadow-xl"
+              className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-2xl p-8 shadow-2xl"
             >
               <h2 className="text-3xl font-bold mb-8">Send us a message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
