@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Instagram, Send, Phone } from "lucide-react";
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -7,6 +7,7 @@ import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import pigeonImg from "@/assets/pigeon.png";
 
 const Contact = () => {
   const { toast } = useToast();
