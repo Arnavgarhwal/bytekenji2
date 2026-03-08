@@ -119,7 +119,7 @@ const BlogDetail = () => {
   const relatedPosts = blogPosts.filter((p) => p.id !== post.id).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen text-foreground overflow-hidden relative">
       <ReadingProgressBar />
       <Navbar />
 
