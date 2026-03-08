@@ -88,6 +88,7 @@ const Contact = () => {
 
   const triggerPigeon = useCallback(() => {
     setShowPigeon(true);
+    setShowEnvelope(false);
     setSparkles([]);
     playWhooshAndFlap();
     const startTime = Date.now();
@@ -100,6 +101,10 @@ const Contact = () => {
       const type = Math.random() > 0.5 ? 'feather' as const : 'sparkle' as const;
       setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y, type }]);
     }, 90);
+    // Envelope detaches at ~75% of flight
+    setTimeout(() => {
+      setShowEnvelope(true);
+    }, totalDuration * 0.7);
     setTimeout(() => {
       clearInterval(sparkleInterval);
       setShowPigeon(false);
