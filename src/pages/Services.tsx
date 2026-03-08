@@ -372,9 +372,13 @@ const Services = () => {
                 key={tool.name}
                 variants={scaleIn}
                 whileHover={{ scale: 1.1, y: -5 }}
-                className="flex flex-col items-center gap-3 p-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl hover:border-primary/30 transition-all"
+                className="flex flex-col items-center gap-3 p-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl hover:border-primary/30 transition-all min-w-[120px]"
               >
-                <tool.icon className="w-12 h-12 text-primary" />
+                {'image' in tool && tool.image ? (
+                  <img src={tool.image} alt={tool.name} className="w-12 h-12 object-contain" />
+                ) : (
+                  tool.icon && <tool.icon className="w-12 h-12 text-primary" />
+                )}
                 <span className="font-medium text-muted-foreground">{tool.name}</span>
               </motion.div>
             ))}
