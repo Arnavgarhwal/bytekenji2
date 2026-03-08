@@ -1,3 +1,5 @@
+import linecraftImage from "@/assets/linecraft-studios.png";
+
 export interface Project {
   id: string;
   title: string;
