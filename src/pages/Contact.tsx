@@ -101,6 +101,21 @@ const Contact = () => {
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
       <Navbar />
 
+      {/* Flying Pigeon Animation */}
+      <AnimatePresence>
+        {showPigeon && (
+          <motion.img
+            src={pigeonImg}
+            alt="Pigeon delivering message"
+            className="fixed z-[9999] w-28 h-28 pointer-events-none"
+            initial={{ x: "-10vw", y: "80vh", rotate: -15 }}
+            animate={{ x: "110vw", y: "-10vh", rotate: -15 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 3.5, ease: "easeInOut" }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center pt-20">
         {/* Animated background elements */}
