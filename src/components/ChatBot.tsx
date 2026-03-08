@@ -279,8 +279,29 @@ export const ChatBot = () => {
     }
   };
 
+  const playSendSound = () => {
+    try {
+      const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+      setTimeout(() => ctx.close(), 200);
+    } catch {}
+  };
+
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
+    playSendSound();
 
     setShowGenie(false);
     const userMessage: Message = { role: "user", content: input.trim() };
