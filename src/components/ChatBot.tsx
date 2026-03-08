@@ -7,69 +7,19 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
-/* ─── Magical Genie Entry Sound ─── */
+/* ─── Genie Speech using browser SpeechSynthesis ─── */
 const playGenieSound = () => {
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-    const now = ctx.currentTime;
-
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(0.18, now);
-    master.gain.linearRampToValueAtTime(0.0, now + 2.5);
-    master.connect(ctx.destination);
-
-    // Mystical rising tone
-    const rise = ctx.createOscillator();
-    const riseGain = ctx.createGain();
-    rise.type = "sine";
-    rise.frequency.setValueAtTime(220, now);
-    rise.frequency.exponentialRampToValueAtTime(880, now + 1.2);
-    riseGain.gain.setValueAtTime(0, now);
-    riseGain.gain.linearRampToValueAtTime(0.25, now + 0.3);
-    riseGain.gain.linearRampToValueAtTime(0, now + 2);
-    rise.connect(riseGain);
-    riseGain.connect(master);
-    rise.start(now);
-    rise.stop(now + 2);
-
-    // Sparkle chime notes
-    [659.25, 783.99, 1046.5].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      const t = now + 0.2 + i * 0.25;
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.2, t + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
-      osc.connect(gain);
-      gain.connect(master);
-      osc.start(t);
-      osc.stop(t + 0.6);
-    });
-
-    // Soft whoosh
-    const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    const noise = ctx.createBufferSource();
-    noise.buffer = buf;
-    const filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.setValueAtTime(800, now);
-    filter.frequency.exponentialRampToValueAtTime(2500, now + 0.8);
-    filter.Q.setValueAtTime(2, now);
-    const nGain = ctx.createGain();
-    nGain.gain.setValueAtTime(0, now);
-    nGain.gain.linearRampToValueAtTime(0.06, now + 0.15);
-    nGain.gain.linearRampToValueAtTime(0, now + 1.2);
-    noise.connect(filter);
-    filter.connect(nGain);
-    nGain.connect(master);
-    noise.start(now);
-    noise.stop(now + 1.2);
-
-    setTimeout(() => ctx.close(), 3000);
+    const synth = window.speechSynthesis;
+    const utterance = new SpeechSynthesisUtterance("ha ha ha, How may I help you today?");
+    utterance.rate = 0.95;
+    utterance.pitch = 1.3;
+    utterance.volume = 1;
+    // Try to pick a deeper/fun voice if available
+    const voices = synth.getVoices();
+    const preferred = voices.find(v => v.name.includes("Google") && v.lang.startsWith("en")) || voices.find(v => v.lang.startsWith("en"));
+    if (preferred) utterance.voice = preferred;
+    synth.speak(utterance);
   } catch (e) {}
 };
 
