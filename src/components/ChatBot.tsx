@@ -186,7 +186,7 @@ export const ChatBot = () => {
 
         {/* Genie Intro - appears above button before chat opens */}
         {showGenieIntro && (
-          <div className="absolute bottom-16 right-0 flex flex-col items-center pointer-events-none" style={{ animation: "genie-intro 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards" }}>
+          <div className="absolute bottom-16 right-0 flex flex-col items-center pointer-events-none" style={{ animation: "genie-intro 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards" }}>
             <div className="relative">
               {/* Smoke wisps */}
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-48 pointer-events-none z-0">
