@@ -18,6 +18,7 @@ interface ShootingStar {
   length: number;
   speed: number;
   angle: number;
+  curve: number;
   opacity: number;
   life: number;
   maxLife: number;
@@ -25,17 +26,18 @@ interface ShootingStar {
 }
 
 const spawnShootingStar = (w: number, h: number): ShootingStar => {
-  const angle = Math.random() * 0.4 + 0.3; // ~17°–40° downward
+  const angle = Math.random() * 0.5 + 0.2;
   return {
-    x: Math.random() * w * 0.8,
-    y: Math.random() * h * 0.3,
-    length: Math.random() * 120 + 80,
-    speed: Math.random() * 6 + 4,
+    x: Math.random() * w * 0.7,
+    y: Math.random() * h * 0.25,
+    length: Math.random() * 140 + 80,
+    speed: Math.random() * 7 + 4,
     angle,
+    curve: (Math.random() - 0.5) * 0.012,
     opacity: 1,
     life: 0,
-    maxLife: Math.random() * 40 + 30,
-    size: Math.random() * 1.5 + 1,
+    maxLife: Math.random() * 45 + 30,
+    size: Math.random() * 1.8 + 1,
   };
 };
 
@@ -58,7 +60,6 @@ export const StarField = () => {
     resize();
     window.addEventListener("resize", resize);
 
-    // Init stars
     starsRef.current = Array.from({ length: STAR_COUNT }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height * 0.75,
@@ -94,9 +95,8 @@ export const StarField = () => {
         ctx.shadowBlur = 0;
       }
 
-      // === Shooting stars ===
-      // Spawn one every 3–6 seconds
-      if (time - lastShootingSpawn > (Math.random() * 3000 + 3000)) {
+      // === Shooting stars – spawn every 1.5–3s ===
+      if (time - lastShootingSpawn > (Math.random() * 1500 + 1500)) {
         shootingRef.current.push(spawnShootingStar(canvas.width, canvas.height));
         lastShootingSpawn = time;
       }
@@ -104,15 +104,18 @@ export const StarField = () => {
       shootingRef.current = shootingRef.current.filter((s) => {
         s.life++;
         const progress = s.life / s.maxLife;
-        const fade = progress < 0.3 ? progress / 0.3 : 1 - (progress - 0.3) / 0.7;
+        const fade = progress < 0.2 ? progress / 0.2 : 1 - (progress - 0.2) / 0.8;
         const alpha = s.opacity * Math.max(0, fade);
 
+        // Curve the trajectory
+        s.angle += s.curve;
         s.x += Math.cos(s.angle) * s.speed;
         s.y += Math.sin(s.angle) * s.speed;
 
-        // Draw trail
-        const tailX = s.x - Math.cos(s.angle) * s.length * (1 - progress * 0.5);
-        const tailY = s.y - Math.sin(s.angle) * s.length * (1 - progress * 0.5);
+        // Trail
+        const tailLen = s.length * (1 - progress * 0.5);
+        const tailX = s.x - Math.cos(s.angle) * tailLen;
+        const tailY = s.y - Math.sin(s.angle) * tailLen;
 
         const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
         grad.addColorStop(0, `rgba(0, 210, 255, 0)`);
@@ -125,7 +128,7 @@ export const StarField = () => {
         ctx.strokeStyle = grad;
         ctx.lineWidth = s.size;
         ctx.lineCap = "round";
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 14;
         ctx.shadowColor = `rgba(0, 210, 255, ${alpha * 0.6})`;
         ctx.stroke();
         ctx.shadowBlur = 0;
@@ -153,8 +156,8 @@ export const StarField = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none"
-      style={{ mixBlendMode: "screen" }}
+      className="fixed inset-0 pointer-events-none"
+      style={{ zIndex: 1 }}
     />
   );
 };

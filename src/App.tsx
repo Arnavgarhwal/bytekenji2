@@ -63,13 +63,14 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <StarField />
-        <ScrollProgress />
-        <ScrollToTop />
-        <Suspense fallback={<PageLoader />}>
-          <AnimatedRoutes />
-        </Suspense>
-        <AppointmentBooking />
-        
+        <div className="relative" style={{ zIndex: 2 }}>
+          <ScrollProgress />
+          <ScrollToTop />
+          <Suspense fallback={<PageLoader />}>
+            <AnimatedRoutes />
+          </Suspense>
+          <AppointmentBooking />
+        </div>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
