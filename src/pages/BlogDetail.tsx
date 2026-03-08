@@ -105,7 +105,7 @@ const BlogDetail = () => {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen text-foreground relative">
         <Navbar />
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="font-display text-4xl font-bold mb-4">Article not found</h1>
