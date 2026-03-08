@@ -45,7 +45,7 @@ const Contact = () => {
         description: "We'll get back to you as soon as possible.",
       });
 
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       console.error('Error submitting form:', error);
       toast({
