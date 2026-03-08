@@ -16,7 +16,7 @@ const directors = [
     instagram: "https://www.instagram.com/arnavgarhwal/",
   },
   {
-    name: "Vedant Chavan",
+    name: "Sudarshan Mohon Nikam",
     role: "CTO & Director",
     post: "Chief Technology Officer",
     badge: "Co-Founder",
