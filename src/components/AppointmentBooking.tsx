@@ -495,9 +495,8 @@ export const AppointmentBooking = () => {
           Back
         </Button>
         <Button
-          onClick={() => setStep(3)}
+          onClick={() => { if (validateStep2()) setStep(3); }}
           className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90"
-          disabled={!formData.date}
           type="button"
         >
           Next
