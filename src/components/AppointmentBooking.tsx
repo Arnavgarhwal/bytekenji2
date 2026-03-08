@@ -288,20 +288,45 @@ export const AppointmentBooking = () => {
                     <Calendar className="w-5 h-5 text-primary-foreground" />
                   </motion.div>
                   
-                  <Label htmlFor="date" className="text-sm font-medium flex items-center gap-2">
+                  <Label className="text-sm font-medium flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-primary" />
                     Preferred Date
                   </Label>
-                  <Input
-                    id="date"
-                    name="date"
-                    type="date"
-                    value={formData.date}
-                    onChange={handleInputChange}
-                    min={new Date().toISOString().split('T')[0]}
-                    className="mt-2 bg-background/80 backdrop-blur-sm border-primary/30 focus:border-primary transition-all text-foreground"
-                  />
-                </motion.div>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <button
+                        type="button"
+                        className={cn(
+                          "w-full mt-2 flex items-center gap-2 px-3 py-2 rounded-lg border text-sm text-left bg-background/80 backdrop-blur-sm border-primary/30 hover:border-primary transition-all",
+                          !formData.date && "text-muted-foreground"
+                        )}
+                      >
+                        <CalendarIcon className="w-4 h-4 text-primary" />
+                        {formData.date ? format(new Date(formData.date + "T00:00:00"), "PPP") : "Select a date"}
+                      </button>
+                    </PopoverTrigger>
+                    <PopoverContent
+                      className="w-auto p-0 border-primary/20 bg-background/80 backdrop-blur-xl shadow-[0_8px_40px_hsl(var(--primary)/0.15)] rounded-2xl"
+                      align="center"
+                      sideOffset={8}
+                    >
+                      <Calendar
+                        mode="single"
+                        selected={formData.date ? new Date(formData.date + "T00:00:00") : undefined}
+                        onSelect={(date) => {
+                          if (date) {
+                            const yyyy = date.getFullYear();
+                            const mm = String(date.getMonth() + 1).padStart(2, '0');
+                            const dd = String(date.getDate()).padStart(2, '0');
+                            handleSelectChange("date", `${yyyy}-${mm}-${dd}`);
+                          }
+                        }}
+                        disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                        initialFocus
+                        className={cn("p-3 pointer-events-auto")}
+                      />
+                    </PopoverContent>
+                  </Popover>
               </motion.div>
               
               <motion.div
