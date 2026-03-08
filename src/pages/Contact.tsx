@@ -200,19 +200,32 @@ const Contact = () => {
         )}
       </AnimatePresence>
 
-      {/* Sparkle / Feather Trail */}
+      {/* Sparkle & Feather Trail */}
       <AnimatePresence>
         {sparkles.map((s) => (
           <motion.div
             key={s.id}
             className="fixed z-[9998] pointer-events-none"
             style={{ left: `${s.x}%`, top: `${s.y}%` }}
-            initial={{ opacity: 1, scale: 1 }}
-            animate={{ opacity: 0, scale: 0, y: 30 }}
+            initial={{ opacity: 1, scale: 1, rotate: 0 }}
+            animate={{
+              opacity: 0,
+              scale: s.type === 'feather' ? 0.6 : 0,
+              y: s.type === 'feather' ? 60 : 30,
+              x: s.type === 'feather' ? (Math.random() - 0.5) * 40 : 0,
+              rotate: s.type === 'feather' ? (Math.random() > 0.5 ? 120 : -120) : 0,
+            }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{
+              duration: s.type === 'feather' ? 2 : 1.2,
+              ease: s.type === 'feather' ? [0.25, 0.46, 0.45, 0.94] : "easeOut",
+            }}
           >
-            <span className="text-primary text-lg">✦</span>
+            {s.type === 'feather' ? (
+              <span className="text-xl">🪶</span>
+            ) : (
+              <span className="text-primary text-lg">✦</span>
+            )}
           </motion.div>
         ))}
       </AnimatePresence>
