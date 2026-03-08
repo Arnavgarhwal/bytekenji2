@@ -152,7 +152,7 @@ export const ChatBot = () => {
       if (messages.length === 0) {
         setShowGenie(true);
       }
-    }, 4500);
+    }, 2200);
   };
 
   const playCloseSound = () => {
