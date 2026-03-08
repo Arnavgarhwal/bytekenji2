@@ -130,7 +130,7 @@ export default {
         "genie-close": "genie-close 0.5s cubic-bezier(0.55, 0, 1, 0.45) forwards",
         "genie-float": "genie-float 2.5s ease-in-out infinite",
         "smoke-wisp": "smoke-wisp 2.5s ease-out infinite",
-        "genie-intro": "genie-intro 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        "genie-intro": "genie-intro 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards",
       },
     },
   },
