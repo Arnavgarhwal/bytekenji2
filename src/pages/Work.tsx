@@ -7,6 +7,7 @@ import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { VideoTestimonials } from "@/components/VideoTestimonials";
+import sudarshanNikam from "@/assets/sudarshan-nikam.png";
 
 // Animation variants
 const fadeInUp = {
