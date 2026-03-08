@@ -43,6 +43,9 @@ const Contact = () => {
         console.error('Discord notification error:', error);
       }
 
+      setShowPigeon(true);
+      setTimeout(() => setShowPigeon(false), 4000);
+
       toast({
         title: "Message sent!",
         description: "We'll get back to you as soon as possible.",
