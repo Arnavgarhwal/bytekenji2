@@ -90,18 +90,19 @@ const Contact = () => {
     setSparkles([]);
     playWhooshAndFlap();
     const startTime = Date.now();
-    const totalDuration = 6000;
+    const totalDuration = 8000;
     const sparkleInterval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progress = elapsed / totalDuration;
       const x = progress * 120 - 5 + (Math.random() - 0.5) * 6;
       const y = 95 - progress * 110 + (Math.random() - 0.5) * 6;
-      setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y }]);
+      const type = Math.random() > 0.5 ? 'feather' as const : 'sparkle' as const;
+      setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y, type }]);
     }, 90);
     setTimeout(() => {
       clearInterval(sparkleInterval);
       setShowPigeon(false);
-      setTimeout(() => setSparkles([]), 1500);
+      setTimeout(() => setSparkles([]), 2000);
     }, totalDuration);
   }, [playWhooshAndFlap]);
 
