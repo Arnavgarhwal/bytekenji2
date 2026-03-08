@@ -167,10 +167,6 @@ const GetStarted = () => {
 
       {/* Process Steps */}
       <section className="py-20 relative">
-        <Floating3DShapes shapes={[
-          { type: "triangle", x: "92%", y: "40%", size: "70px", opacity: 0.15, delay: 1.5 },
-          { type: "dot", x: "8%", y: "60%", size: "5px", opacity: 0.4 },
-        ]} />
 
         <div className="container mx-auto px-6">
           <motion.div
