@@ -9,7 +9,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 const carouselProjects = projects.slice(0, 5);
 
 export const Work = () => {
-  const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
   const handleCardClick = (index: number, projectId: string) => {
