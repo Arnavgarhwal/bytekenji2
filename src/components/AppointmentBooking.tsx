@@ -304,8 +304,8 @@ export const AppointmentBooking = () => {
   };
 
   const handleSubmit = async () => {
+    if (!validateStep3()) return;
     setIsSubmitting(true);
-    const consultationType = consultationTypes.find((c) => c.id === formData.consultationType);
     const consultationLabel = consultationType?.label || formData.consultationType;
 
     try {
