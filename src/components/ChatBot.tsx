@@ -87,7 +87,7 @@ const playGenieSound = () => {
       if (preferred) utterance.voice = preferred;
 
       synth.speak(utterance);
-    }, 800);
+    }, 400);
   } catch (e) {}
 };
 
