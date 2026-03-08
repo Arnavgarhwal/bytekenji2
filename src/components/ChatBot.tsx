@@ -312,6 +312,7 @@ export const ChatBot = () => {
 
     try {
       await streamChat(updatedMessages);
+      playReceiveSound();
     } catch (error) {
       console.error("Chat error:", error);
       setMessages(prev => [
