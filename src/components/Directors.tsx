@@ -3,7 +3,7 @@ import { TiltCard } from "./TiltCard";
 import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 import arnavPhoto from "@/assets/arnav-garhwal.png";
-import vedantPhoto from "@/assets/vedant-chavan.png";
+import sudarshanPhoto from "@/assets/sudarshan-nikam.png";
 
 const directors = [
   {
