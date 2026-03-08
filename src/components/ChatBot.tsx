@@ -45,6 +45,7 @@ export const ChatBot = () => {
   const [isClosing, setIsClosing] = useState(false);
   const [showSparkles, setShowSparkles] = useState(false);
   const [showGenie, setShowGenie] = useState(false);
+  const [showGenieIntro, setShowGenieIntro] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -52,11 +53,19 @@ export const ChatBot = () => {
 
   const handleOpen = () => {
     setShowSparkles(true);
-    setIsOpen(true);
-    if (messages.length === 0) {
-      setShowGenie(true);
-    }
     setTimeout(() => setShowSparkles(false), 800);
+
+    // Step 1: Show genie floating above button
+    setShowGenieIntro(true);
+
+    // Step 2: After genie appears, open chat window
+    setTimeout(() => {
+      setShowGenieIntro(false);
+      setIsOpen(true);
+      if (messages.length === 0) {
+        setShowGenie(true);
+      }
+    }, 1200);
   };
 
   const handleClose = () => {
