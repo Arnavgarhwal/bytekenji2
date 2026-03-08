@@ -1,21 +1,67 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Bot, User } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import genieImg from "@/assets/genie.png";
 
 type Message = { role: "user" | "assistant"; content: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
+/* ─── Sparkle Particle Burst ─── */
+const SparkleParticles = ({ active }: { active: boolean }) => {
+  if (!active) return null;
+
+  const particles = Array.from({ length: 12 }, (_, i) => {
+    const angle = (i / 12) * 360;
+    const distance = 40 + Math.random() * 30;
+    const x = Math.cos((angle * Math.PI) / 180) * distance;
+    const y = Math.sin((angle * Math.PI) / 180) * distance;
+    const size = 3 + Math.random() * 5;
+    const delay = Math.random() * 0.2;
+
+    return (
+      <span
+        key={i}
+        className="absolute rounded-full bg-primary"
+        style={{
+          width: size,
+          height: size,
+          left: "50%",
+          top: "50%",
+          animation: `sparkle-burst 0.7s ${delay}s ease-out forwards`,
+          ["--tx" as string]: `${x}px`,
+          ["--ty" as string]: `${y}px`,
+          opacity: 0,
+        }}
+      />
+    );
+  });
+
+  return <div className="absolute inset-0 pointer-events-none z-50">{particles}</div>;
+};
+
 export const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const [showSparkles, setShowSparkles] = useState(false);
+  const [showGenie, setShowGenie] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  const handleOpen = () => {
+    setShowSparkles(true);
+    setIsOpen(true);
+    if (messages.length === 0) {
+      setShowGenie(true);
+    }
+    setTimeout(() => setShowSparkles(false), 800);
+  };
+
   const handleClose = () => {
     setIsClosing(true);
+    setShowGenie(false);
     setTimeout(() => {
       setIsOpen(false);
       setIsClosing(false);
@@ -78,7 +124,7 @@ export const ChatBot = () => {
             setMessages(prev => {
               const last = prev[prev.length - 1];
               if (last?.role === "assistant") {
-                return prev.map((m, i) => 
+                return prev.map((m, i) =>
                   i === prev.length - 1 ? { ...m, content: assistantContent } : m
                 );
               }
@@ -96,6 +142,7 @@ export const ChatBot = () => {
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
 
+    setShowGenie(false);
     const userMessage: Message = { role: "user", content: input.trim() };
     const updatedMessages = [...messages, userMessage];
     setMessages(updatedMessages);
@@ -108,7 +155,7 @@ export const ChatBot = () => {
       console.error("Chat error:", error);
       setMessages(prev => [
         ...prev,
-        { role: "assistant", content: "Sorry, I encountered an error. Please try again." }
+        { role: "assistant", content: "Sorry, I encountered an error. Please try again." },
       ]);
     } finally {
       setIsLoading(false);
@@ -124,14 +171,17 @@ export const ChatBot = () => {
 
   return (
     <>
-      {/* Floating Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className={`fixed bottom-16 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/40 ${isOpen ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
-        aria-label="Open chat"
-      >
-        <MessageCircle className="w-6 h-6 text-primary-foreground" />
-      </button>
+      {/* Floating Button + Sparkles */}
+      <div className="fixed bottom-16 right-6 z-50">
+        <SparkleParticles active={showSparkles} />
+        <button
+          onClick={handleOpen}
+          className={`relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/40 ${isOpen ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
+          aria-label="Open chat"
+        >
+          <MessageCircle className="w-6 h-6 text-primary-foreground" />
+        </button>
+      </div>
 
       {/* Chat Window */}
       <div
@@ -160,7 +210,35 @@ export const ChatBot = () => {
 
         {/* Messages */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {messages.length === 0 && (
+          {/* Genie Welcome */}
+          {messages.length === 0 && showGenie && (
+            <div className="flex flex-col items-center py-4 animate-fade-in">
+              <div className="relative">
+                {/* Glow behind genie */}
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-[40px] animate-pulse-glow" />
+                <img
+                  src={genieImg}
+                  alt="Genie Assistant"
+                  className="w-28 h-28 object-contain relative z-10 animate-genie-float drop-shadow-[0_0_15px_hsl(var(--primary)/0.4)]"
+                />
+                {/* Sparkle accents around genie */}
+                <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-primary animate-pulse-glow" />
+                <Sparkles className="absolute top-6 -left-3 w-3 h-3 text-accent animate-pulse-glow" style={{ animationDelay: "0.5s" }} />
+                <Sparkles className="absolute -bottom-1 right-2 w-3.5 h-3.5 text-primary animate-pulse-glow" style={{ animationDelay: "1s" }} />
+              </div>
+
+              {/* Speech bubble */}
+              <div className="relative mt-4 px-5 py-3 bg-secondary/80 border border-border/50 rounded-2xl rounded-tl-md max-w-[260px]">
+                <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-secondary/80 border-l border-t border-border/50 rotate-45" />
+                <p className="text-foreground text-sm font-medium text-center relative z-10">
+                  ✨ How may I help you today?
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Fallback empty state without genie */}
+          {messages.length === 0 && !showGenie && (
             <div className="text-center py-8">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-4">
                 <Bot className="w-8 h-8 text-primary" />
@@ -170,6 +248,7 @@ export const ChatBot = () => {
               </p>
             </div>
           )}
+
           {messages.map((msg, idx) => (
             <div
               key={idx}
