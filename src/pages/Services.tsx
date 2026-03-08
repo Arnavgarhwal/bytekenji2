@@ -4,6 +4,10 @@ import {
   Palette, Code, Smartphone, Globe, Zap, Layers, 
   ArrowRight, Check, Sparkles, Monitor, PenTool, Figma
 } from "lucide-react";
+import claudeLogo from "@/assets/tools/claude.png";
+import chatgptLogo from "@/assets/tools/chatgpt.png";
+import blenderLogo from "@/assets/tools/blender.png";
+import aftereffectsLogo from "@/assets/tools/aftereffects.png";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
