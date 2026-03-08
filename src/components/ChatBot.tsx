@@ -76,7 +76,7 @@ const playGenieSound = () => {
     // Speak after the mystical intro
     setTimeout(() => {
       const utterance = new SpeechSynthesisUtterance("How... may I... help you... today?");
-      utterance.rate = 0.45;
+      utterance.rate = 0.35;
       utterance.pitch = 0.3;
       utterance.volume = 1;
 
