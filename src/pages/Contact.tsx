@@ -20,7 +20,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPigeon, setShowPigeon] = useState(false);
-  const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number; type: 'sparkle' | 'feather' }[]>([]);
 
   const playWhooshAndFlap = useCallback(() => {
     const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
@@ -90,18 +90,19 @@ const Contact = () => {
     setSparkles([]);
     playWhooshAndFlap();
     const startTime = Date.now();
-    const totalDuration = 6000;
+    const totalDuration = 8000;
     const sparkleInterval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progress = elapsed / totalDuration;
       const x = progress * 120 - 5 + (Math.random() - 0.5) * 6;
       const y = 95 - progress * 110 + (Math.random() - 0.5) * 6;
-      setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y }]);
+      const type = Math.random() > 0.5 ? 'feather' as const : 'sparkle' as const;
+      setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y, type }]);
     }, 90);
     setTimeout(() => {
       clearInterval(sparkleInterval);
       setShowPigeon(false);
-      setTimeout(() => setSparkles([]), 1500);
+      setTimeout(() => setSparkles([]), 2000);
     }, totalDuration);
   }, [playWhooshAndFlap]);
 
@@ -194,24 +195,37 @@ const Contact = () => {
             initial={{ x: "-20vw", y: "95vh", rotate: 15 }}
             animate={{ x: "110vw", y: "-20vh", rotate: 15 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 6, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
           />
         )}
       </AnimatePresence>
 
-      {/* Sparkle / Feather Trail */}
+      {/* Sparkle & Feather Trail */}
       <AnimatePresence>
         {sparkles.map((s) => (
           <motion.div
             key={s.id}
             className="fixed z-[9998] pointer-events-none"
             style={{ left: `${s.x}%`, top: `${s.y}%` }}
-            initial={{ opacity: 1, scale: 1 }}
-            animate={{ opacity: 0, scale: 0, y: 30 }}
+            initial={{ opacity: 1, scale: 1, rotate: 0 }}
+            animate={{
+              opacity: 0,
+              scale: s.type === 'feather' ? 0.6 : 0,
+              y: s.type === 'feather' ? 60 : 30,
+              x: s.type === 'feather' ? (Math.random() - 0.5) * 40 : 0,
+              rotate: s.type === 'feather' ? (Math.random() > 0.5 ? 120 : -120) : 0,
+            }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{
+              duration: s.type === 'feather' ? 2 : 1.2,
+              ease: s.type === 'feather' ? [0.25, 0.46, 0.45, 0.94] : "easeOut",
+            }}
           >
-            <span className="text-primary text-lg">✦</span>
+            {s.type === 'feather' ? (
+              <span className="text-xl">🪶</span>
+            ) : (
+              <span className="text-primary text-lg">✦</span>
+            )}
           </motion.div>
         ))}
       </AnimatePresence>
