@@ -8,10 +8,19 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
 export const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const handleClose = () => {
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsOpen(false);
+      setIsClosing(false);
+    }, 500);
+  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -126,7 +135,8 @@ export const ChatBot = () => {
 
       {/* Chat Window */}
       <div
-        className={`fixed bottom-16 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] h-[500px] max-h-[calc(100vh-100px)] bg-card border border-border rounded-2xl shadow-2xl shadow-black/20 flex flex-col overflow-hidden transition-all duration-300 ${isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0 pointer-events-none"}`}
+        className={`fixed bottom-16 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] h-[500px] max-h-[calc(100vh-100px)] bg-card border border-border rounded-2xl shadow-2xl shadow-black/20 flex flex-col overflow-hidden ${isOpen ? "animate-genie-open" : isClosing ? "animate-genie-close" : "scale-0 opacity-0 pointer-events-none"}`}
+        style={{ transformOrigin: "bottom right" }}
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border bg-secondary/50">
@@ -140,7 +150,7 @@ export const ChatBot = () => {
             </div>
           </div>
           <button
-            onClick={() => setIsOpen(false)}
+            onClick={handleClose}
             className="w-8 h-8 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors"
             aria-label="Close chat"
           >
