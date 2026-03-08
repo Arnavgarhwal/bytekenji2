@@ -92,8 +92,10 @@ export const StarField = () => {
 
       // === Static stars ===
       for (const star of starsRef.current) {
-        const twinkle = Math.sin(time * star.twinkleSpeed + star.twinkleOffset);
-        const alpha = star.opacity * (0.5 + twinkle * 0.5);
+        // More dramatic twinkle: sharp pulses
+        const twinkleBase = Math.sin(time * star.twinkleSpeed + star.twinkleOffset);
+        const twinkleSharp = Math.pow(Math.abs(twinkleBase), 0.6) * Math.sign(twinkleBase);
+        const alpha = star.opacity * (0.3 + twinkleSharp * 0.7);
 
         star.y -= star.speed;
         if (star.y < -5) {
@@ -101,17 +103,27 @@ export const StarField = () => {
           star.x = Math.random() * canvas.width;
         }
 
-        // Apply parallax offset based on star depth (size = depth)
-        const depthFactor = star.size / 2.2; // smaller stars shift less
+        const depthFactor = star.size / 2.2;
         const parallaxY = scrollYRef.current * PARALLAX_FACTOR * depthFactor;
+        const [r, g, b] = star.color;
+        const drawY = star.y - parallaxY;
 
+        // Outer glow
+        const glowRadius = star.size * (3 + twinkleSharp * 2);
+        const glow = ctx.createRadialGradient(star.x, drawY, 0, star.x, drawY, glowRadius);
+        glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha * 0.6})`);
+        glow.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, ${alpha * 0.15})`);
+        glow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
         ctx.beginPath();
-        ctx.arc(star.x, star.y - parallaxY, star.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180, 230, 255, ${alpha})`;
-        ctx.shadowBlur = star.size * 4;
-        ctx.shadowColor = `rgba(0, 210, 255, ${alpha * 0.5})`;
+        ctx.arc(star.x, drawY, glowRadius, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
         ctx.fill();
-        ctx.shadowBlur = 0;
+
+        // Core
+        ctx.beginPath();
+        ctx.arc(star.x, drawY, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        ctx.fill();
       }
 
       // === Shooting stars – spawn every 1.5–3s ===
