@@ -155,25 +155,24 @@ export const PageLoader = () => {
             ))}
           </div>
 
-          {/* Floating particles */}
+          {/* Floating particles – reduced for performance */}
           <div className="absolute inset-0 pointer-events-none">
-            {Array.from({ length: 20 }).map((_, i) => (
+            {Array.from({ length: 8 }).map((_, i) => (
               <motion.div
                 key={i}
                 className="absolute w-1 h-1 rounded-full bg-primary/40"
                 style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
+                  left: `${12 + i * 11}%`,
+                  top: `${15 + (i % 3) * 25}%`,
                 }}
                 animate={{
                   y: [0, -30, 0],
                   opacity: [0, 0.8, 0],
-                  scale: [0, 1.5, 0],
                 }}
                 transition={{
-                  duration: 2 + Math.random() * 2,
+                  duration: 3 + i * 0.3,
                   repeat: Infinity,
-                  delay: Math.random() * 2,
+                  delay: i * 0.4,
                   ease: "easeInOut",
                 }}
               />

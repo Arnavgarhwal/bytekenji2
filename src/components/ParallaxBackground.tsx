@@ -143,7 +143,7 @@ export const ParallaxBackground = ({
 };
 
 // Floating particles effect
-export const FloatingParticles = ({ count = 20, className = "" }: { count?: number; className?: string }) => {
+export const FloatingParticles = ({ count = 8, className = "" }: { count?: number; className?: string }) => {
   const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; size: number; delay: number }>>([]);
 
   useEffect(() => {
