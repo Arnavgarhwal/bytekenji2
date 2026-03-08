@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const STAR_COUNT = 80;
+const PARALLAX_FACTOR = 0.15; // how much stars shift per scroll pixel
 
 interface Star {
   x: number;
