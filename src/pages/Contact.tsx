@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Instagram, Send, Phone } from "lucide-react";
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -7,6 +7,7 @@ import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import pigeonImg from "@/assets/pigeon.png";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -18,6 +19,7 @@ const Contact = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPigeon, setShowPigeon] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,6 +43,9 @@ const Contact = () => {
         console.error('Discord notification error:', error);
       }
 
+      setShowPigeon(true);
+      setTimeout(() => setShowPigeon(false), 4000);
+
       toast({
         title: "Message sent!",
         description: "We'll get back to you as soon as possible.",
@@ -49,6 +54,9 @@ const Contact = () => {
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       console.error('Error submitting form:', error);
+      setShowPigeon(true);
+      setTimeout(() => setShowPigeon(false), 4000);
+
       toast({
         title: "Message sent!",
         description: "We'll get back to you as soon as possible.",
@@ -92,6 +100,21 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
       <Navbar />
+
+      {/* Flying Pigeon Animation */}
+      <AnimatePresence>
+        {showPigeon && (
+          <motion.img
+            src={pigeonImg}
+            alt="Pigeon delivering message"
+            className="fixed z-[9999] w-28 h-28 pointer-events-none"
+            initial={{ x: "-10vw", y: "80vh", rotate: -15 }}
+            animate={{ x: "110vw", y: "-10vh", rotate: -15 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 3.5, ease: "easeInOut" }}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center pt-20">
