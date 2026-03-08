@@ -19,14 +19,14 @@ export const projects: Project[] = [
     id: "linecraft-studios",
     title: "Linecraft Studios",
     category: "Web Design & Development",
-    description: "A stunning creative studio website showcasing animation and visual storytelling expertise.",
+    description: "AI-powered handwriting synthesis and precision CNC pen plotting platform — premium cards written with real pens on luxurious paper, at scale.",
     image: linecraftImage,
-    tags: ["React", "Framer Motion", "Tailwind CSS"],
+    tags: ["React", "AI/ML", "CNC Integration"],
     featured: true,
     client: "Linecraft Studios",
     year: "2024",
     liveUrl: "https://linecraftstudios.com",
-    details: "We partnered with Linecraft Studios to build a visually immersive website that reflects their passion for animation and creative storytelling. The site features smooth animations, bold typography, and a showcase of their finest work.",
+    details: "We built a sleek, modern website for Linecraft Studios that showcases their unique blend of AI-powered handwriting synthesis and precision CNC pen plotting. The platform highlights their ability to produce premium handwritten cards at scale using real pens on luxurious paper, merging craftsmanship with cutting-edge technology.",
   },
 ];
 
