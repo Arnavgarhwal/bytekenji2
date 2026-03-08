@@ -65,7 +65,7 @@ export const ChatBot = () => {
       if (messages.length === 0) {
         setShowGenie(true);
       }
-    }, 8000);
+    }, 4500);
   };
 
   const handleClose = () => {
