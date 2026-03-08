@@ -250,12 +250,42 @@ export const AppointmentBooking = () => {
     timezone: "Asia/Kolkata",
   });
 
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear error on change
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handleSelectChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const validateStep2 = () => {
+    const errs: Record<string, string> = {};
+    if (!formData.date) errs.date = "Please select a date";
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const validateStep3 = () => {
+    const errs: Record<string, string> = {};
+    if (!formData.name.trim()) errs.name = "Name is required";
+    else if (formData.name.trim().length < 2) errs.name = "Name must be at least 2 characters";
+    else if (formData.name.trim().length > 100) errs.name = "Name must be under 100 characters";
+
+    if (!formData.email.trim()) errs.email = "Email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) errs.email = "Please enter a valid email address";
+
+    if (formData.phone.trim() && !/^[+]?[\d\s()-]{7,20}$/.test(formData.phone.trim())) {
+      errs.phone = "Please enter a valid phone number";
+    }
+
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
   };
 
   const getFormattedTime = () => `${formData.hour}:${formData.minute} ${formData.period}`;
@@ -274,9 +304,10 @@ export const AppointmentBooking = () => {
   };
 
   const handleSubmit = async () => {
+    if (!validateStep3()) return;
     setIsSubmitting(true);
-    const consultationType = consultationTypes.find((c) => c.id === formData.consultationType);
-    const consultationLabel = consultationType?.label || formData.consultationType;
+    const ct = consultationTypes.find((c) => c.id === formData.consultationType);
+    const consultationLabel = ct?.label || formData.consultationType;
 
     try {
       const { error } = await supabase.functions.invoke("discord-notify", {
@@ -406,6 +437,11 @@ export const AppointmentBooking = () => {
           <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
         </div>
       </motion.button>
+      {errors.date && (
+        <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-destructive text-xs mt-1 ml-1">
+          {errors.date}
+        </motion.p>
+      )}
 
       {/* Preferred Time */}
       <motion.button
@@ -464,9 +500,8 @@ export const AppointmentBooking = () => {
           Back
         </Button>
         <Button
-          onClick={() => setStep(3)}
+          onClick={() => { if (validateStep2()) setStep(3); }}
           className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90"
-          disabled={!formData.date}
           type="button"
         >
           Next
@@ -529,9 +564,17 @@ export const AppointmentBooking = () => {
                 placeholder={field.placeholder}
                 value={formData[field.id as keyof typeof formData]}
                 onChange={handleInputChange}
-                className="pl-10 bg-background/50 backdrop-blur-sm border-border/50 h-10"
+                className={cn(
+                  "pl-10 bg-background/50 backdrop-blur-sm h-10",
+                  errors[field.id] ? "border-destructive" : "border-border/50"
+                )}
               />
             </div>
+            {errors[field.id] && (
+              <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-destructive text-xs mt-1">
+                {errors[field.id]}
+              </motion.p>
+            )}
           </motion.div>
         ))}
       </div>
