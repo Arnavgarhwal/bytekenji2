@@ -11,30 +11,18 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 const playGenieSound = () => {
   try {
     const synth = window.speechSynthesis;
-    // Dramatic laugh first
-    const laugh = new SpeechSynthesisUtterance("Ha! Ha! Ha!");
-    laugh.rate = 0.6;
-    laugh.pitch = 0.7;
-    laugh.volume = 1;
+    const utterance = new SpeechSynthesisUtterance("How... may I... help you... today?");
+    utterance.rate = 0.55;
+    utterance.pitch = 0.5;
+    utterance.volume = 1;
 
-    // Then the dramatic main line
-    const main = new SpeechSynthesisUtterance("How... may I... help you... today?");
-    main.rate = 0.55;
-    main.pitch = 0.5;
-    main.volume = 1;
-
-    // Try to pick a deep voice
     const voices = synth.getVoices();
     const preferred = voices.find(v => v.name.includes("Google UK English Male")) 
       || voices.find(v => v.name.toLowerCase().includes("male") && v.lang.startsWith("en"))
       || voices.find(v => v.lang.startsWith("en"));
-    if (preferred) {
-      laugh.voice = preferred;
-      main.voice = preferred;
-    }
+    if (preferred) utterance.voice = preferred;
 
-    synth.speak(laugh);
-    synth.speak(main);
+    synth.speak(utterance);
   } catch (e) {}
 };
 
