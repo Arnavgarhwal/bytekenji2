@@ -383,7 +383,7 @@ const Contact = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm"
                     placeholder="+91 98765 43210"
                   />
                 </div>
