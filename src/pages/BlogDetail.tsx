@@ -173,7 +173,14 @@ const BlogDetail = () => {
 
           {/* Header */}
           <motion.div variants={fadeSlideUp}>
-            <p className="text-muted-foreground text-sm mb-3">{post.date}</p>
+            <div className="flex items-center gap-3 text-muted-foreground text-sm mb-3">
+              <span>{post.date}</span>
+              <span className="w-1 h-1 rounded-full bg-muted-foreground/50" />
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                {Math.max(1, Math.ceil(post.content.split(/\s+/).length / 200))} min read
+              </span>
+            </div>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-6 gradient-text">
               {post.title}
             </h1>
