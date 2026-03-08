@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 
 const features = [
@@ -15,14 +14,7 @@ const features = [
 export const About = () => {
   return (
     <section id="about" className="py-32 relative overflow-hidden">
-      <Floating3DShapes shapes={[
-        { type: "rect", x: "88%", y: "8%", size: "130px", rotate: 12, opacity: 0.2 },
-        { type: "pentagon", x: "3%", y: "60%", size: "100px", dashed: true, opacity: 0.25, delay: 1 },
-        { type: "dot", x: "50%", y: "15%", size: "5px", opacity: 0.5 },
-        { type: "dot", x: "92%", y: "80%", size: "7px", opacity: 0.4 },
-        { type: "circle", x: "5%", y: "15%", size: "60px", opacity: 0.2, delay: 2 },
-        { type: "triangle", x: "90%", y: "65%", size: "80px", opacity: 0.15, delay: 1.5 },
-      ]} />
+      <FloatingParticles count={8} />
       <FloatingParticles count={6} />
 
       <div className="container mx-auto px-6 relative z-10">

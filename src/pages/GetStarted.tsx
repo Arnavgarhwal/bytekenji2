@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
+
 import { FloatingParticles } from "@/components/ParallaxBackground";
 import { supabase } from "@/integrations/supabase/client";
 

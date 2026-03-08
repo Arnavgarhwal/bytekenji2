@@ -5,7 +5,7 @@ import { ArrowRight, Sparkles, BookOpen } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
+
 import { FloatingParticles } from "@/components/ParallaxBackground";
 import { blogPosts } from "@/data/blogPosts";
 

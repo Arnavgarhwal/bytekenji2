@@ -5,7 +5,7 @@ import { useRef, useState, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
-import { Floating3DShapes } from "@/components/Floating3DShapes";
+
 import { blogPosts } from "@/data/blogPosts";
 import { toast } from "sonner";
 
