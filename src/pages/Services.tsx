@@ -4,6 +4,10 @@ import {
   Palette, Code, Smartphone, Globe, Zap, Layers, 
   ArrowRight, Check, Sparkles, Monitor, PenTool, Figma
 } from "lucide-react";
+import claudeLogo from "@/assets/tools/claude.png";
+import chatgptLogo from "@/assets/tools/chatgpt.png";
+import blenderLogo from "@/assets/tools/blender.png";
+import aftereffectsLogo from "@/assets/tools/aftereffects.png";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
@@ -132,6 +136,10 @@ const tools = [
   { icon: PenTool, name: "Illustrator" },
   { icon: Monitor, name: "VS Code" },
   { icon: Sparkles, name: "Framer" },
+  { image: claudeLogo, name: "Claude" },
+  { image: chatgptLogo, name: "ChatGPT" },
+  { image: blenderLogo, name: "Blender" },
+  { image: aftereffectsLogo, name: "After Effects" },
 ];
 
 const Services = () => {
@@ -364,9 +372,13 @@ const Services = () => {
                 key={tool.name}
                 variants={scaleIn}
                 whileHover={{ scale: 1.1, y: -5 }}
-                className="flex flex-col items-center gap-3 p-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl hover:border-primary/30 transition-all"
+                className="flex flex-col items-center gap-3 p-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl hover:border-primary/30 transition-all min-w-[120px]"
               >
-                <tool.icon className="w-12 h-12 text-primary" />
+                {'image' in tool && tool.image ? (
+                  <img src={tool.image} alt={tool.name} className="w-12 h-12 object-contain" />
+                ) : (
+                  tool.icon && <tool.icon className="w-12 h-12 text-primary" />
+                )}
                 <span className="font-medium text-muted-foreground">{tool.name}</span>
               </motion.div>
             ))}
