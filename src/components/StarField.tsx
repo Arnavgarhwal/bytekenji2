@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 80;
-const PARALLAX_FACTOR = 0.15; // how much stars shift per scroll pixel
+const STAR_COUNT = 120;
+const PARALLAX_FACTOR = 0.15;
 
 interface Star {
   x: number;
@@ -11,6 +11,7 @@ interface Star {
   speed: number;
   twinkleSpeed: number;
   twinkleOffset: number;
+  color: [number, number, number]; // RGB
 }
 
 interface ShootingStar {
@@ -25,6 +26,14 @@ interface ShootingStar {
   maxLife: number;
   size: number;
 }
+
+const starColors: [number, number, number][] = [
+  [180, 230, 255], // ice blue
+  [255, 255, 255], // white
+  [200, 220, 255], // soft blue
+  [255, 240, 220], // warm white
+  [160, 210, 255], // sky blue
+];
 
 const spawnShootingStar = (w: number, h: number): ShootingStar => {
   const angle = Math.random() * 0.5 + 0.2;
@@ -68,11 +77,12 @@ export const StarField = () => {
     starsRef.current = Array.from({ length: STAR_COUNT }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height * 0.75,
-      size: Math.random() * 1.8 + 0.4,
-      opacity: Math.random() * 0.6 + 0.2,
+      size: Math.random() * 2.2 + 0.5,
+      opacity: Math.random() * 0.7 + 0.3,
       speed: Math.random() * 0.15 + 0.02,
-      twinkleSpeed: Math.random() * 0.003 + 0.001,
+      twinkleSpeed: Math.random() * 0.005 + 0.002,
       twinkleOffset: Math.random() * Math.PI * 2,
+      color: starColors[Math.floor(Math.random() * starColors.length)],
     }));
 
     let lastShootingSpawn = 0;
