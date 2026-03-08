@@ -327,6 +327,7 @@ export const AppointmentBooking = () => {
                       />
                     </PopoverContent>
                   </Popover>
+                </motion.div>
               </motion.div>
               
               <motion.div
