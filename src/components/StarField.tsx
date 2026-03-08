@@ -62,6 +62,9 @@ export const StarField = () => {
     resize();
     window.addEventListener("resize", resize);
 
+    const onScroll = () => { scrollYRef.current = window.scrollY; };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     starsRef.current = Array.from({ length: STAR_COUNT }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height * 0.75,
