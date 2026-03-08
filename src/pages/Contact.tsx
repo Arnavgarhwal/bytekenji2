@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Instagram, Send, Phone } from "lucide-react";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
@@ -20,6 +20,57 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPigeon, setShowPigeon] = useState(false);
+  const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number }[]>([]);
+
+  const playWhoosh = useCallback(() => {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const duration = 2.5;
+    const bufferSize = ctx.sampleRate * duration;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const t = i / ctx.sampleRate;
+      const envelope = Math.sin((t / duration) * Math.PI) * 0.3;
+      data[i] = (Math.random() * 2 - 1) * envelope;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const bandpass = ctx.createBiquadFilter();
+    bandpass.type = "bandpass";
+    bandpass.frequency.setValueAtTime(300, ctx.currentTime);
+    bandpass.frequency.linearRampToValueAtTime(1200, ctx.currentTime + duration * 0.4);
+    bandpass.frequency.linearRampToValueAtTime(400, ctx.currentTime + duration);
+    bandpass.Q.value = 0.5;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.3);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + duration);
+    source.connect(bandpass).connect(gain).connect(ctx.destination);
+    source.start();
+    source.onended = () => ctx.close();
+  }, []);
+
+  const triggerPigeon = useCallback(() => {
+    setShowPigeon(true);
+    setSparkles([]);
+    playWhoosh();
+    const startTime = Date.now();
+    const totalDuration = 3500;
+    // Generate sparkles along the pigeon's diagonal path
+    const sparkleInterval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = elapsed / totalDuration;
+      // Pigeon goes from bottom-left to top-right
+      const x = progress * 110 + (Math.random() - 0.5) * 8;
+      const y = 85 - progress * 100 + (Math.random() - 0.5) * 8;
+      setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y }]);
+    }, 100);
+    setTimeout(() => {
+      clearInterval(sparkleInterval);
+      setShowPigeon(false);
+      setTimeout(() => setSparkles([]), 1500);
+    }, totalDuration);
+  }, [playWhoosh]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,8 +94,7 @@ const Contact = () => {
         console.error('Discord notification error:', error);
       }
 
-      setShowPigeon(true);
-      setTimeout(() => setShowPigeon(false), 4000);
+      triggerPigeon();
 
       toast({
         title: "Message sent!",
@@ -54,8 +104,7 @@ const Contact = () => {
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       console.error('Error submitting form:', error);
-      setShowPigeon(true);
-      setTimeout(() => setShowPigeon(false), 4000);
+      triggerPigeon();
 
       toast({
         title: "Message sent!",
@@ -101,19 +150,37 @@ const Contact = () => {
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
       <Navbar />
 
-      {/* Flying Pigeon Animation */}
+      {/* Flying Pigeon Animation with Sparkle Trail */}
       <AnimatePresence>
         {showPigeon && (
           <motion.img
             src={pigeonImg}
             alt="Pigeon delivering message"
-            className="fixed z-[9999] w-28 h-28 pointer-events-none"
-            initial={{ x: "-10vw", y: "80vh", rotate: -15 }}
-            animate={{ x: "110vw", y: "-10vh", rotate: -15 }}
+            className="fixed z-[9999] w-44 h-44 pointer-events-none"
+            style={{ scaleX: -1 }}
+            initial={{ x: "-15vw", y: "85vh", rotate: 15 }}
+            animate={{ x: "110vw", y: "-15vh", rotate: 15 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 3.5, ease: "easeInOut" }}
           />
         )}
+      </AnimatePresence>
+
+      {/* Sparkle / Feather Trail */}
+      <AnimatePresence>
+        {sparkles.map((s) => (
+          <motion.div
+            key={s.id}
+            className="fixed z-[9998] pointer-events-none"
+            style={{ left: `${s.x}%`, top: `${s.y}%` }}
+            initial={{ opacity: 1, scale: 1 }}
+            animate={{ opacity: 0, scale: 0, y: 30 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+          >
+            <span className="text-primary text-lg">✦</span>
+          </motion.div>
+        ))}
       </AnimatePresence>
 
       {/* Hero Section */}
