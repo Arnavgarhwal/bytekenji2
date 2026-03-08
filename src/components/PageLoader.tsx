@@ -94,11 +94,35 @@ const playStartupSound = () => {
 };
 
 export const PageLoader = () => {
-  const [progress, setProgress] = useState(0);
   const hasLoaded = sessionStorage.getItem("drizzl-loaded");
+  const [progress, setProgress] = useState(0);
   const [showLoader, setShowLoader] = useState(!hasLoaded);
 
-  // If already loaded once this session, show a minimal spinner instead
+  // Play sound on mount (first visit only)
+  useEffect(() => {
+    if (!hasLoaded) playStartupSound();
+  }, []);
+
+  useEffect(() => {
+    if (hasLoaded) return;
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            sessionStorage.setItem("drizzl-loaded", "1");
+            setShowLoader(false);
+          }, 400);
+          return 100;
+        }
+        const increment = prev < 60 ? 3 : prev < 85 ? 2 : 1;
+        return Math.min(prev + increment, 100);
+      });
+    }, 30);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Minimal spinner for subsequent route changes
   if (hasLoaded) {
     return (
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background">
@@ -110,30 +134,6 @@ export const PageLoader = () => {
       </div>
     );
   }
-
-  // Play sound on mount (first visit only)
-  useEffect(() => {
-    if (!hasLoaded) playStartupSound();
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            sessionStorage.setItem("drizzl-loaded", "1");
-            setShowLoader(false);
-          }, 400);
-          return 100;
-        }
-        // Accelerating progress
-        const increment = prev < 60 ? 3 : prev < 85 ? 2 : 1;
-        return Math.min(prev + increment, 100);
-      });
-    }, 30);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <AnimatePresence>
