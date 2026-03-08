@@ -20,6 +20,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPigeon, setShowPigeon] = useState(false);
+  const [showEnvelope, setShowEnvelope] = useState(false);
   const [sparkles, setSparkles] = useState<{ id: number; x: number; y: number; type: 'sparkle' | 'feather' }[]>([]);
 
   const playWhooshAndFlap = useCallback(() => {
@@ -87,6 +88,7 @@ const Contact = () => {
 
   const triggerPigeon = useCallback(() => {
     setShowPigeon(true);
+    setShowEnvelope(false);
     setSparkles([]);
     playWhooshAndFlap();
     const startTime = Date.now();
@@ -99,6 +101,10 @@ const Contact = () => {
       const type = Math.random() > 0.5 ? 'feather' as const : 'sparkle' as const;
       setSparkles(prev => [...prev, { id: Date.now() + Math.random(), x, y, type }]);
     }, 90);
+    // Envelope detaches at ~75% of flight
+    setTimeout(() => {
+      setShowEnvelope(true);
+    }, totalDuration * 0.7);
     setTimeout(() => {
       clearInterval(sparkleInterval);
       setShowPigeon(false);
@@ -191,12 +197,36 @@ const Contact = () => {
             src={pigeonImg}
             alt="Pigeon delivering message"
             className="fixed z-[9999] w-56 h-56 pointer-events-none"
-            style={{ scaleX: -1 }}
-            initial={{ x: "-20vw", y: "95vh", rotate: 15 }}
-            animate={{ x: "110vw", y: "-20vh", rotate: 15 }}
+            style={{ scaleX: -1, left: 0, bottom: 0 }}
+            initial={{ x: "-60%", y: "20%", rotate: 15 }}
+            animate={{ x: "110vw", y: "-110vh", rotate: 15 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
           />
+        )}
+      </AnimatePresence>
+
+      {/* Envelope drops from pigeon to center */}
+      <AnimatePresence>
+        {showEnvelope && (
+          <motion.div
+            className="fixed z-[9999] pointer-events-none"
+            initial={{ left: "65%", top: "15%", opacity: 1 }}
+            animate={{ left: "50%", top: "45%", opacity: 1 }}
+            exit={{ opacity: 0, scale: 0.5 }}
+            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+            onAnimationComplete={() => {
+              setTimeout(() => setShowEnvelope(false), 2000);
+            }}
+          >
+            <motion.div
+              initial={{ rotate: -20, scale: 0.8 }}
+              animate={{ rotate: [-20, 10, -5, 0], scale: [0.8, 1.1, 1] }}
+              transition={{ duration: 1.8, ease: "easeOut" }}
+            >
+              <Mail className="w-10 h-10 text-primary drop-shadow-lg" />
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
 
