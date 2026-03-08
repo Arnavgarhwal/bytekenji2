@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Twitter, Linkedin, LinkIcon, Check } from "lucide-react";
+import { ArrowLeft, Twitter, Linkedin, LinkIcon, Check, Clock } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef, useState, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
