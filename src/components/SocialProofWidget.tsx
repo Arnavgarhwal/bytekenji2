@@ -29,28 +29,28 @@ export const SocialProofWidget = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Initial delay before first notification
-    const initialDelay = setTimeout(() => {
-      showNotification();
-    }, 5000);
+    let hideTimer: ReturnType<typeof setTimeout>;
+    let nextTimer: ReturnType<typeof setTimeout>;
 
-    return () => clearTimeout(initialDelay);
+    const showNotification = () => {
+      setNotification(generateNotification());
+      setIsVisible(true);
+
+      hideTimer = setTimeout(() => {
+        setIsVisible(false);
+        const nextDelay = Math.floor(Math.random() * 15000) + 15000;
+        nextTimer = setTimeout(showNotification, nextDelay);
+      }, 4000);
+    };
+
+    const initialDelay = setTimeout(showNotification, 5000);
+
+    return () => {
+      clearTimeout(initialDelay);
+      clearTimeout(hideTimer);
+      clearTimeout(nextTimer);
+    };
   }, []);
-
-  const showNotification = () => {
-    const newNotification = generateNotification();
-    setNotification(newNotification);
-    setIsVisible(true);
-
-    // Hide after 4 seconds
-    setTimeout(() => {
-      setIsVisible(false);
-      
-      // Show next notification after random interval (15-30 seconds)
-      const nextDelay = Math.floor(Math.random() * 15000) + 15000;
-      setTimeout(showNotification, nextDelay);
-    }, 4000);
-  };
 
   return (
     <AnimatePresence>

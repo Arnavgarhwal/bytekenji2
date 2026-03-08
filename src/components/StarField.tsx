@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 120;
-const PARALLAX_FACTOR = 0.15;
+const STAR_COUNT = 60;
+const PARALLAX_FACTOR = 0.12;
 
 interface Star {
   x: number;
@@ -86,8 +86,16 @@ export const StarField = () => {
     }));
 
     let lastShootingSpawn = 0;
+    let isVisible = true;
+
+    const onVisibility = () => {
+      isVisible = !document.hidden;
+      if (isVisible) rafRef.current = requestAnimationFrame(animate);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     const animate = (time: number) => {
+      if (!isVisible) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // === Static stars ===
@@ -182,6 +190,7 @@ export const StarField = () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
