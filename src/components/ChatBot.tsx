@@ -150,7 +150,7 @@ export const ChatBot = () => {
             </div>
           </div>
           <button
-            onClick={() => setIsOpen(false)}
+            onClick={handleClose}
             className="w-8 h-8 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors"
             aria-label="Close chat"
           >
