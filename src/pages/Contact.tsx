@@ -187,7 +187,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen text-foreground overflow-hidden relative">
       <Navbar />
 
       {/* Flying Pigeon Animation with Sparkle Trail */}

@@ -162,7 +162,7 @@ const About = () => {
   const scale2 = useTransform(scrollYProgress, [0, 0.5], [1, 0.8]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen text-foreground overflow-x-hidden relative">
       <Navbar />
       
       {/* Hero Section - Full Page with Parallax */}

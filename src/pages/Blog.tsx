@@ -172,7 +172,7 @@ const Blog = () => {
   const headerScale = useTransform(heroScroll, [0, 0.3], [1, 0.95]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen text-foreground overflow-hidden relative">
       <Navbar />
 
       {/* ── Cinematic Hero ── */}
