@@ -100,8 +100,7 @@ const Contact = () => {
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       console.error('Error submitting form:', error);
-      setShowPigeon(true);
-      setTimeout(() => setShowPigeon(false), 4000);
+      triggerPigeon();
 
       toast({
         title: "Message sent!",
