@@ -1,9 +1,102 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+
+const playStartupSound = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const now = ctx.currentTime;
+
+    // Master gain for overall volume
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.15, now);
+    master.gain.linearRampToValueAtTime(0.0, now + 3.5);
+    master.connect(ctx.destination);
+
+    // Layer 1: Deep warm pad (foundation)
+    const pad = ctx.createOscillator();
+    const padGain = ctx.createGain();
+    pad.type = "sine";
+    pad.frequency.setValueAtTime(110, now);
+    pad.frequency.exponentialRampToValueAtTime(165, now + 1.5);
+    padGain.gain.setValueAtTime(0, now);
+    padGain.gain.linearRampToValueAtTime(0.3, now + 0.5);
+    padGain.gain.linearRampToValueAtTime(0.1, now + 2.5);
+    padGain.gain.linearRampToValueAtTime(0, now + 3.5);
+    pad.connect(padGain);
+    padGain.connect(master);
+    pad.start(now);
+    pad.stop(now + 3.5);
+
+    // Layer 2: Shimmering high tone
+    const shimmer = ctx.createOscillator();
+    const shimmerGain = ctx.createGain();
+    shimmer.type = "sine";
+    shimmer.frequency.setValueAtTime(880, now + 0.3);
+    shimmer.frequency.exponentialRampToValueAtTime(1320, now + 2);
+    shimmerGain.gain.setValueAtTime(0, now + 0.3);
+    shimmerGain.gain.linearRampToValueAtTime(0.08, now + 0.8);
+    shimmerGain.gain.linearRampToValueAtTime(0, now + 3);
+    shimmer.connect(shimmerGain);
+    shimmerGain.connect(master);
+    shimmer.start(now + 0.3);
+    shimmer.stop(now + 3);
+
+    // Layer 3: Rising chime sequence (musical notes)
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      const noteStart = now + 0.4 + i * 0.35;
+      gain.gain.setValueAtTime(0, noteStart);
+      gain.gain.linearRampToValueAtTime(0.15, noteStart + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, noteStart + 0.8);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(noteStart);
+      osc.stop(noteStart + 0.8);
+    });
+
+    // Layer 4: Soft whoosh (filtered noise)
+    const bufferSize = ctx.sampleRate * 2;
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = "bandpass";
+    noiseFilter.frequency.setValueAtTime(500, now);
+    noiseFilter.frequency.exponentialRampToValueAtTime(3000, now + 1.5);
+    noiseFilter.Q.setValueAtTime(1.5, now);
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0, now);
+    noiseGain.gain.linearRampToValueAtTime(0.04, now + 0.3);
+    noiseGain.gain.linearRampToValueAtTime(0, now + 2);
+    noise.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(master);
+    noise.start(now);
+    noise.stop(now + 2);
+
+    // Cleanup
+    setTimeout(() => ctx.close(), 4000);
+  } catch (e) {
+    // Audio not supported, fail silently
+  }
+};
 
 export const PageLoader = () => {
   const [progress, setProgress] = useState(0);
   const [showLoader, setShowLoader] = useState(true);
+
+  // Play sound on mount
+  useEffect(() => {
+    playStartupSound();
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
