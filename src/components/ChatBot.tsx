@@ -11,18 +11,83 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 const playGenieSound = () => {
   try {
     const synth = window.speechSynthesis;
-    const utterance = new SpeechSynthesisUtterance("How... may I... help you... today?");
-    utterance.rate = 0.55;
-    utterance.pitch = 0.5;
-    utterance.volume = 1;
 
-    const voices = synth.getVoices();
-    const preferred = voices.find(v => v.name.includes("Google UK English Male")) 
-      || voices.find(v => v.name.toLowerCase().includes("male") && v.lang.startsWith("en"))
-      || voices.find(v => v.lang.startsWith("en"));
-    if (preferred) utterance.voice = preferred;
+    // Mystical chime before speech using Web Audio API
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.15, now);
+    master.gain.linearRampToValueAtTime(0, now + 2);
+    master.connect(ctx.destination);
 
-    synth.speak(utterance);
+    // Deep ethereal drone
+    const drone = ctx.createOscillator();
+    const droneGain = ctx.createGain();
+    drone.type = "sine";
+    drone.frequency.setValueAtTime(90, now);
+    drone.frequency.linearRampToValueAtTime(110, now + 1.5);
+    droneGain.gain.setValueAtTime(0, now);
+    droneGain.gain.linearRampToValueAtTime(0.2, now + 0.3);
+    droneGain.gain.linearRampToValueAtTime(0, now + 1.8);
+    drone.connect(droneGain);
+    droneGain.connect(master);
+    drone.start(now);
+    drone.stop(now + 1.8);
+
+    // Mystical shimmer chimes
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      const t = now + 0.1 + i * 0.18;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.12, t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(t);
+      osc.stop(t + 0.8);
+    });
+
+    // Reverb-like whoosh
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(400, now);
+    filter.frequency.exponentialRampToValueAtTime(1200, now + 1);
+    filter.Q.setValueAtTime(3, now);
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0, now);
+    nGain.gain.linearRampToValueAtTime(0.04, now + 0.2);
+    nGain.gain.linearRampToValueAtTime(0, now + 1.5);
+    noise.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(master);
+    noise.start(now);
+    noise.stop(now + 1.5);
+
+    setTimeout(() => ctx.close(), 3000);
+
+    // Speak after the mystical intro
+    setTimeout(() => {
+      const utterance = new SpeechSynthesisUtterance("How... may I... help you... today?");
+      utterance.rate = 0.45;
+      utterance.pitch = 0.3;
+      utterance.volume = 1;
+
+      const voices = synth.getVoices();
+      const preferred = voices.find(v => v.name.includes("Google UK English Male"))
+        || voices.find(v => v.name.toLowerCase().includes("male") && v.lang.startsWith("en"))
+        || voices.find(v => v.lang.startsWith("en"));
+      if (preferred) utterance.voice = preferred;
+
+      synth.speak(utterance);
+    }, 800);
   } catch (e) {}
 };
 
