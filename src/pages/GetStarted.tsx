@@ -139,14 +139,6 @@ const GetStarted = () => {
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         </motion.div>
 
-        {/* Floating 3D Shapes */}
-        <Floating3DShapes shapes={[
-          { type: "rect", x: "82%", y: "8%", size: "100px", rotate: 8, opacity: 0.2 },
-          { type: "circle", x: "6%", y: "25%", size: "70px", dashed: true, opacity: 0.25, delay: 1 },
-          { type: "rect", x: "3%", y: "55%", size: "80px", rotate: -12, opacity: 0.15, delay: 2 },
-          { type: "dot", x: "50%", y: "85%", size: "5px", opacity: 0.5 },
-          { type: "dot", x: "75%", y: "30%", size: "4px", opacity: 0.4 },
-        ]} />
         <FloatingParticles count={8} />
 
         <div className="container mx-auto px-6 relative z-10">
