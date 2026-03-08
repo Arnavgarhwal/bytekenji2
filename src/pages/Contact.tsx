@@ -31,6 +31,7 @@ const Contact = () => {
           data: {
             name: formData.name.trim(),
             email: formData.email.trim(),
+            phone: formData.phone.trim() || 'Not provided',
             message: `Subject: ${formData.subject.trim()}\n\n${formData.message.trim()}`,
           },
         },
