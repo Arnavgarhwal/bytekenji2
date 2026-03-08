@@ -1,3 +1,5 @@
+import linecraftImage from "@/assets/linecraft-studios.png";
+
 export interface Project {
   id: string;
   title: string;
@@ -18,7 +20,7 @@ export const projects: Project[] = [
     title: "Linecraft Studios",
     category: "Web Design & Development",
     description: "A stunning creative studio website showcasing animation and visual storytelling expertise.",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop",
+    image: linecraftImage,
     tags: ["React", "Framer Motion", "Tailwind CSS"],
     featured: true,
     client: "Linecraft Studios",
