@@ -221,7 +221,7 @@ const Contact = () => {
           >
             <motion.div
               initial={{ rotate: -20, scale: 0.8 }}
-              animate={{ rotate: [−20, 10, -5, 0], scale: [0.8, 1.1, 1] }}
+              animate={{ rotate: [-20, 10, -5, 0], scale: [0.8, 1.1, 1] }}
               transition={{ duration: 1.8, ease: "easeOut" }}
             >
               <Mail className="w-10 h-10 text-primary drop-shadow-lg" />
