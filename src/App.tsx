@@ -62,6 +62,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <StarField />
         <ScrollProgress />
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
