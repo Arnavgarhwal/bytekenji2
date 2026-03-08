@@ -189,12 +189,12 @@ const Contact = () => {
           <motion.img
             src={pigeonImg}
             alt="Pigeon delivering message"
-            className="fixed z-[9999] w-44 h-44 pointer-events-none"
+            className="fixed z-[9999] w-56 h-56 pointer-events-none"
             style={{ scaleX: -1 }}
-            initial={{ x: "-15vw", y: "85vh", rotate: 15 }}
-            animate={{ x: "110vw", y: "-15vh", rotate: 15 }}
+            initial={{ x: "-20vw", y: "95vh", rotate: 15 }}
+            animate={{ x: "110vw", y: "-20vh", rotate: 15 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 3.5, ease: "easeInOut" }}
+            transition={{ duration: 6, ease: [0.25, 0.1, 0.25, 1] }}
           />
         )}
       </AnimatePresence>
