@@ -94,8 +94,8 @@ const playStartupSound = () => {
 };
 
 export const PageLoader = () => {
-  const [progress, setProgress] = useState(0);
   const hasLoaded = sessionStorage.getItem("drizzl-loaded");
+  const [progress, setProgress] = useState(0);
   const [showLoader, setShowLoader] = useState(!hasLoaded);
 
   // Play sound on mount (first visit only)
@@ -104,6 +104,7 @@ export const PageLoader = () => {
   }, []);
 
   useEffect(() => {
+    if (hasLoaded) return;
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -114,13 +115,25 @@ export const PageLoader = () => {
           }, 400);
           return 100;
         }
-        // Accelerating progress
         const increment = prev < 60 ? 3 : prev < 85 ? 2 : 1;
         return Math.min(prev + increment, 100);
       });
     }, 30);
     return () => clearInterval(interval);
   }, []);
+
+  // Minimal spinner for subsequent route changes
+  if (hasLoaded) {
+    return (
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background">
+        <motion.div
+          className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+        />
+      </div>
+    );
+  }
 
   return (
     <AnimatePresence>
