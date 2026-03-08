@@ -113,11 +113,12 @@ export default {
           "100%": { transform: "translateY(-90px) scale(1.8)", opacity: "0" },
         },
         "genie-intro": {
-          "0%": { transform: "translateY(40px) scale(0)", opacity: "0" },
-          "40%": { transform: "translateY(-20px) scale(1.1) rotate(-5deg)", opacity: "1" },
-          "60%": { transform: "translateY(-30px) scale(1.05) rotate(3deg)", opacity: "1" },
-          "80%": { transform: "translateY(-25px) scale(1) rotate(-1deg)", opacity: "1" },
-          "100%": { transform: "translateY(-20px) scale(0.9)", opacity: "0" },
+          "0%": { transform: "translateY(60px) scale(0)", opacity: "0" },
+          "25%": { transform: "translateY(-10px) scale(1.15) rotate(-5deg)", opacity: "1" },
+          "50%": { transform: "translateY(-20px) scale(1.05) rotate(3deg)", opacity: "1" },
+          "75%": { transform: "translateY(-15px) scale(1) rotate(-1deg)", opacity: "1" },
+          "90%": { transform: "translateY(-15px) scale(0.95)", opacity: "0.8" },
+          "100%": { transform: "translateY(-10px) scale(0.5)", opacity: "0" },
         },
       },
       animation: {
