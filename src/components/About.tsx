@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { ParallaxBackground } from "@/components/ParallaxBackground";
+import { Floating3DShapes } from "@/components/Floating3DShapes";
+import { FloatingParticles } from "@/components/ParallaxBackground";
 
 const features = [
   "Custom design tailored to your brand",
@@ -14,12 +15,18 @@ const features = [
 export const About = () => {
   return (
     <section id="about" className="py-32 relative overflow-hidden">
-      {/* Parallax Background */}
-      <ParallaxBackground variant="gradient" intensity={0.6} />
-      
+      <Floating3DShapes shapes={[
+        { type: "rect", x: "88%", y: "8%", size: "130px", rotate: 12, opacity: 0.2 },
+        { type: "pentagon", x: "3%", y: "60%", size: "100px", dashed: true, opacity: 0.25, delay: 1 },
+        { type: "dot", x: "50%", y: "15%", size: "5px", opacity: 0.5 },
+        { type: "dot", x: "92%", y: "80%", size: "7px", opacity: 0.4 },
+        { type: "circle", x: "5%", y: "15%", size: "60px", opacity: 0.2, delay: 2 },
+        { type: "triangle", x: "90%", y: "65%", size: "80px", opacity: 0.15, delay: 1.5 },
+      ]} />
+      <FloatingParticles count={6} />
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column - Image */}
           <ScrollReveal animation="slideLeft">
             <div className="relative">
               <div className="aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20 p-1">
@@ -34,7 +41,6 @@ export const About = () => {
             </div>
           </ScrollReveal>
 
-          {/* Right Column - Content */}
           <div>
             <ScrollReveal animation="slideRight">
               <span className="text-primary font-semibold text-sm uppercase tracking-wider">About Us</span>
@@ -43,23 +49,22 @@ export const About = () => {
                 <span className="gradient-text"> Excellence</span>
               </h2>
             </ScrollReveal>
-            
+
             <ScrollReveal animation="slideUp" delay={0.1}>
               <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                At DrizzlAi, we're passionate about creating digital experiences that leave lasting impressions. 
-                Our team of designers and developers work together to transform your ideas into stunning, 
+                At DrizzlAi, we're passionate about creating digital experiences that leave lasting impressions.
+                Our team of designers and developers work together to transform your ideas into stunning,
                 functional websites that drive real results.
               </p>
             </ScrollReveal>
-            
+
             <ScrollReveal animation="slideUp" delay={0.2}>
               <p className="text-muted-foreground mb-10 leading-relaxed">
-                We believe in the power of thoughtful design and clean code. Every project we undertake 
+                We believe in the power of thoughtful design and clean code. Every project we undertake
                 is an opportunity to push boundaries and deliver something truly exceptional.
               </p>
             </ScrollReveal>
 
-            {/* Features List */}
             <StaggerContainer className="grid sm:grid-cols-2 gap-4" staggerDelay={0.08}>
               {features.map((feature) => (
                 <StaggerItem key={feature}>

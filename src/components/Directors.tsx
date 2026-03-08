@@ -1,5 +1,7 @@
 import { Linkedin, Instagram } from "lucide-react";
 import { TiltCard } from "./TiltCard";
+import { Floating3DShapes } from "@/components/Floating3DShapes";
+import { FloatingParticles } from "@/components/ParallaxBackground";
 import arnavPhoto from "@/assets/arnav-garhwal.png";
 import vedantPhoto from "@/assets/vedant-chavan.png";
 
@@ -24,17 +26,25 @@ const directors = [
   },
 ];
 
-
 export const Directors = () => {
   return (
     <section id="directors" className="py-32 relative overflow-hidden">
-      {/* Background Effects */}
+      <Floating3DShapes shapes={[
+        { type: "rect", x: "3%", y: "15%", size: "110px", rotate: -12, opacity: 0.2 },
+        { type: "rect", x: "90%", y: "60%", size: "100px", rotate: 8, opacity: 0.18, delay: 1.5 },
+        { type: "circle", x: "88%", y: "12%", size: "70px", dashed: true, opacity: 0.2, delay: 0.5 },
+        { type: "triangle", x: "8%", y: "75%", size: "90px", opacity: 0.15, delay: 2 },
+        { type: "dot", x: "45%", y: "8%", size: "5px", opacity: 0.5 },
+        { type: "dot", x: "55%", y: "90%", size: "4px", opacity: 0.4 },
+      ]} />
+      <FloatingParticles count={6} />
+
+      {/* Background glow */}
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
         <div className="text-center mb-20">
           <span className="text-primary font-semibold text-sm uppercase tracking-wider">
             Leadership
@@ -47,7 +57,6 @@ export const Directors = () => {
           </p>
         </div>
 
-        {/* Directors Grid */}
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto" style={{ perspective: "1000px" }}>
           {directors.map((director, index) => (
             <TiltCard
@@ -55,25 +64,19 @@ export const Directors = () => {
               className="group relative"
               index={index}
             >
-              {/* Card */}
               <div className="relative bg-card/60 backdrop-blur-sm border border-border/50 rounded-3xl p-6 transition-all duration-300 hover:border-primary/30">
-                {/* Image Container */}
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6 bg-secondary">
                   <img
                     src={director.image}
                     alt={director.name}
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                   />
-                  {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  
-                  {/* Badge */}
                   <div className="absolute top-4 left-4 bg-primary/90 backdrop-blur-sm px-4 py-1.5 rounded-full">
                     <span className="text-sm font-semibold text-primary-foreground">{director.badge}</span>
                   </div>
                 </div>
 
-                {/* Info */}
                 <div className="text-center">
                   <h3 className="font-display text-2xl font-bold text-foreground mb-1">
                     Hello I am <span className="gradient-text">{director.name.split(' ')[0]}</span>
@@ -82,7 +85,6 @@ export const Directors = () => {
                     {director.role} • {director.post}
                   </p>
 
-                  {/* Social Links with Dividers */}
                   <div className="flex items-center justify-center gap-0">
                     <a
                       href={director.instagram}
