@@ -136,6 +136,10 @@ const tools = [
   { icon: PenTool, name: "Illustrator" },
   { icon: Monitor, name: "VS Code" },
   { icon: Sparkles, name: "Framer" },
+  { image: claudeLogo, name: "Claude" },
+  { image: chatgptLogo, name: "ChatGPT" },
+  { image: blenderLogo, name: "Blender" },
+  { image: aftereffectsLogo, name: "After Effects" },
 ];
 
 const Services = () => {
