@@ -13,6 +13,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     subject: "",
     message: "",
   });
@@ -30,6 +31,7 @@ const Contact = () => {
           data: {
             name: formData.name.trim(),
             email: formData.email.trim(),
+            phone: formData.phone.trim() || 'Not provided',
             message: `Subject: ${formData.subject.trim()}\n\n${formData.message.trim()}`,
           },
         },
@@ -44,14 +46,14 @@ const Contact = () => {
         description: "We'll get back to you as soon as possible.",
       });
 
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       console.error('Error submitting form:', error);
       toast({
         title: "Message sent!",
         description: "We'll get back to you as soon as possible.",
       });
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } finally {
       setIsSubmitting(false);
     }
@@ -189,7 +191,25 @@ const Contact = () => {
                       className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
                       placeholder="john@example.com"
                     />
-                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium mb-2"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
                 </div>
 
                 <div>
