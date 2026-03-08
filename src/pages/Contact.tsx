@@ -422,7 +422,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-background/60 border border-border/40 rounded-xl focus:outline-none focus:border-primary/50 transition-colors backdrop-blur-sm resize-none"
                     placeholder="Tell us about your project..."
                   />
                 </div>
