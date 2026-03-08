@@ -8,7 +8,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
+import { Floating3DShapes } from "@/components/Floating3DShapes";
+import { FloatingParticles } from "@/components/ParallaxBackground";
 import { supabase } from "@/integrations/supabase/client";
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
@@ -85,7 +88,6 @@ const GetStarted = () => {
     setIsSubmitting(true);
 
     try {
-      // Send Discord notification
       const { error } = await supabase.functions.invoke('discord-notify', {
         body: {
           type: 'inquiry',
@@ -128,24 +130,24 @@ const GetStarted = () => {
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center pt-32 pb-20">
-        {/* Background Elements */}
+        {/* Dot Grid */}
+        <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--primary)/0.12)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+
+        {/* Background glow */}
         <motion.div style={{ y, opacity }} className="absolute inset-0 pointer-events-none">
           <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
         </motion.div>
 
-        {/* Floating Elements */}
-        <motion.div
-          animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-40 right-[15%] w-16 h-16 border border-primary/30 rounded-xl bg-primary/5 backdrop-blur-sm"
-        />
-        <motion.div
-          animate={{ y: [0, 20, 0], rotate: [0, -5, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute bottom-40 left-[10%] w-20 h-20 border border-primary/20 rounded-full bg-primary/5 backdrop-blur-sm"
-        />
+        {/* Floating 3D Shapes */}
+        <Floating3DShapes shapes={[
+          { type: "rect", x: "82%", y: "8%", size: "100px", rotate: 8, opacity: 0.2 },
+          { type: "circle", x: "6%", y: "25%", size: "70px", dashed: true, opacity: 0.25, delay: 1 },
+          { type: "rect", x: "3%", y: "55%", size: "80px", rotate: -12, opacity: 0.15, delay: 2 },
+          { type: "dot", x: "50%", y: "85%", size: "5px", opacity: 0.5 },
+          { type: "dot", x: "75%", y: "30%", size: "4px", opacity: 0.4 },
+        ]} />
+        <FloatingParticles count={8} />
 
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
@@ -161,9 +163,7 @@ const GetStarted = () => {
 
             <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl font-display font-bold mb-6">
               Let's Build Something{" "}
-              <span className="bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
-                Amazing
-              </span>
+              <span className="gradient-text block">Amazing</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -175,13 +175,18 @@ const GetStarted = () => {
 
       {/* Process Steps */}
       <section className="py-20 relative">
+        <Floating3DShapes shapes={[
+          { type: "triangle", x: "92%", y: "40%", size: "70px", opacity: 0.15, delay: 1.5 },
+          { type: "dot", x: "8%", y: "60%", size: "5px", opacity: 0.4 },
+        ]} />
+
         <div className="container mx-auto px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {steps.map((step, index) => (
               <motion.div
@@ -189,21 +194,21 @@ const GetStarted = () => {
                 variants={fadeInUp}
                 className="relative group"
               >
-                <div className="p-8 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/50 transition-all duration-500 h-full">
-                  <div className="flex items-center gap-4 mb-6">
-                    <span className="text-4xl font-display font-bold text-primary/30 group-hover:text-primary/50 transition-colors">
+                <div className="p-6 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/30 transition-all duration-500 h-full">
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="text-3xl font-display font-bold text-primary/40 group-hover:text-primary/60 transition-colors">
                       {step.number}
                     </span>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <step.icon className="w-6 h-6 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                      <step.icon className="w-5 h-5 text-primary" />
                     </div>
                   </div>
-                  <h3 className="text-xl font-display font-semibold mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
+                  <h3 className="text-lg font-display font-semibold mb-2">{step.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
                 </div>
                 {index < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                    <ArrowRight className="w-8 h-8 text-primary/30" />
+                  <div className="hidden lg:block absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
+                    <ArrowRight className="w-6 h-6 text-primary/30" />
                   </div>
                 )}
               </motion.div>
@@ -214,6 +219,12 @@ const GetStarted = () => {
 
       {/* Contact Form Section */}
       <section className="py-20 relative">
+        <Floating3DShapes shapes={[
+          { type: "pentagon", x: "90%", y: "20%", size: "80px", dashed: true, opacity: 0.18, delay: 1 },
+          { type: "rect", x: "2%", y: "70%", size: "90px", rotate: 10, opacity: 0.12, delay: 2 },
+          { type: "dot", x: "95%", y: "80%", size: "6px", opacity: 0.4 },
+        ]} />
+
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -226,7 +237,7 @@ const GetStarted = () => {
               <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-display font-bold mb-6">
                 Tell Us About Your Project
               </motion.h2>
-              <motion.p variants={fadeInUp} className="text-xl text-muted-foreground">
+              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground">
                 Fill out the form below and we'll get back to you within 24 hours.
               </motion.p>
             </motion.div>
@@ -247,7 +258,7 @@ const GetStarted = () => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="John Doe"
-                    className="h-14 bg-card/50 border-border/50 focus:border-primary"
+                    className="h-12 bg-card/50 border-border/50 focus:border-primary"
                   />
                 </motion.div>
                 <motion.div variants={fadeInUp}>
@@ -258,7 +269,7 @@ const GetStarted = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="john@example.com"
-                    className="h-14 bg-card/50 border-border/50 focus:border-primary"
+                    className="h-12 bg-card/50 border-border/50 focus:border-primary"
                   />
                 </motion.div>
               </div>
@@ -270,7 +281,7 @@ const GetStarted = () => {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Your Company"
-                    className="h-14 bg-card/50 border-border/50 focus:border-primary"
+                    className="h-12 bg-card/50 border-border/50 focus:border-primary"
                   />
                 </motion.div>
                 <motion.div variants={fadeInUp}>
@@ -279,7 +290,7 @@ const GetStarted = () => {
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     placeholder="e.g., $5,000 - $10,000"
-                    className="h-14 bg-card/50 border-border/50 focus:border-primary"
+                    className="h-12 bg-card/50 border-border/50 focus:border-primary"
                   />
                 </motion.div>
               </div>
@@ -292,13 +303,13 @@ const GetStarted = () => {
                       key={service}
                       type="button"
                       onClick={() => setFormData({ ...formData, service })}
-                      className={`px-5 py-3 rounded-full border transition-all duration-300 ${
+                      className={`px-4 py-2.5 rounded-full border text-sm transition-all duration-300 ${
                         formData.service === service
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "border-border/50 hover:border-primary/50 bg-card/50"
+                          ? "bg-primary text-primary-foreground border-primary shadow-[0_0_20px_hsl(var(--primary)/0.3)]"
+                          : "border-border/50 hover:border-primary/50 bg-card/50 text-foreground"
                       }`}
                     >
-                      {formData.service === service && <Check className="w-4 h-4 inline mr-2" />}
+                      {formData.service === service && <Check className="w-4 h-4 inline mr-1.5" />}
                       {service}
                     </button>
                   ))}
@@ -312,7 +323,7 @@ const GetStarted = () => {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell us about your project goals, timeline, and any specific requirements..."
-                  className="min-h-[180px] bg-card/50 border-border/50 focus:border-primary resize-none"
+                  className="min-h-[160px] bg-card/50 border-border/50 focus:border-primary resize-none"
                 />
               </motion.div>
 
@@ -320,7 +331,9 @@ const GetStarted = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-14 px-12 text-lg bg-primary hover:bg-primary/90 text-primary-foreground rounded-full group"
+                  variant="hero"
+                  size="lg"
+                  className="rounded-full group"
                 >
                   {isSubmitting ? (
                     "Sending..."
