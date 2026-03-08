@@ -308,70 +308,30 @@ const Work = () => {
           </div>
         </div>
 
-        {/* Infinite Scrolling Carousel - Row 1 (Left to Right) */}
-        <div className="relative mb-8">
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="flex gap-6"
-          >
-            {[...testimonials, ...testimonials].map((testimonial, index) => (
-              <motion.div
-                key={`row1-${index}`}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="flex-shrink-0 w-[400px] bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 hover:border-primary/30 transition-all cursor-pointer group"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <img 
-                    src={testimonial.image} 
-                    alt={testimonial.author}
-                    className="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
-                  />
-                  <div>
-                    <div className="font-semibold text-foreground">{testimonial.author}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                  </div>
+        {/* Single Testimonial Card */}
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:border-primary/30 transition-all group"
+            >
+              <div className="flex items-center gap-5 mb-6">
+                <img 
+                  src={testimonials[0].image} 
+                  alt={testimonials[0].author}
+                  className="w-16 h-16 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
+                />
+                <div>
+                  <div className="font-semibold text-lg text-foreground">{testimonials[0].author}</div>
+                  <div className="text-sm text-muted-foreground">{testimonials[0].role}</div>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">"{testimonial.quote}"</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Infinite Scrolling Carousel - Row 2 (Right to Left) */}
-        <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          
-          <motion.div
-            animate={{ x: ["-50%", "0%"] }}
-            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-            className="flex gap-6"
-          >
-            {[...testimonials.slice(3), ...testimonials.slice(0, 3), ...testimonials.slice(3), ...testimonials.slice(0, 3)].map((testimonial, index) => (
-              <motion.div
-                key={`row2-${index}`}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="flex-shrink-0 w-[400px] bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 hover:border-primary/30 transition-all cursor-pointer group"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <img 
-                    src={testimonial.image} 
-                    alt={testimonial.author}
-                    className="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all"
-                  />
-                  <div>
-                    <div className="font-semibold text-foreground">{testimonial.author}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                  </div>
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">"{testimonial.quote}"</p>
-              </motion.div>
-            ))}
-          </motion.div>
+              </div>
+              <p className="text-muted-foreground text-base leading-relaxed">"{testimonials[0].quote}"</p>
+            </motion.div>
+          </div>
         </div>
       </AnimatedSection>
 
