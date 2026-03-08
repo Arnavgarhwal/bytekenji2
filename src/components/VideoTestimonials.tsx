@@ -1,40 +1,19 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, X, Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, X, Quote, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import sudarshanNikam from "@/assets/sudarshan-nikam.png";
 
-const videoTestimonials = [
-  {
-    id: 1,
-    name: "Sarah Johnson",
-    role: "CEO, TechStart",
-    company: "TechStart Inc.",
-    thumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=400&fit=crop",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    quote: "DrizzlAi transformed our digital presence completely. The attention to detail was remarkable and exceeded all expectations.",
-    rating: 5,
-  },
-  {
-    id: 2,
-    name: "Michael Chen",
-    role: "Founder",
-    company: "InnovateLab",
-    thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    quote: "Working with DrizzlAi was an absolute pleasure. They delivered a stunning platform that our customers love.",
-    rating: 5,
-  },
-  {
-    id: 3,
-    name: "Emily Davis",
-    role: "Marketing Director",
-    company: "GrowthCo",
-    thumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&h=400&fit=crop",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    quote: "The team at DrizzlAi delivered a stunning website that boosted our conversions by 150%. Highly recommended!",
-    rating: 5,
-  },
-];
+const videoTestimonial = {
+  id: 1,
+  name: "Sudarshan Mohan Nikam",
+  role: "CEO & Founder",
+  company: "Linecraft Studios",
+  thumbnail: sudarshanNikam,
+  videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+  quote: "DrizzlAi brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
+  rating: 5,
+};
 
 export const VideoTestimonials = () => {
   const { t } = useTranslation();
