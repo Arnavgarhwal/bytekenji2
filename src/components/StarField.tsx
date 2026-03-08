@@ -91,8 +91,12 @@ export const StarField = () => {
           star.x = Math.random() * canvas.width;
         }
 
+        // Apply parallax offset based on star depth (size = depth)
+        const depthFactor = star.size / 2.2; // smaller stars shift less
+        const parallaxY = scrollYRef.current * PARALLAX_FACTOR * depthFactor;
+
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y - parallaxY, star.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(180, 230, 255, ${alpha})`;
         ctx.shadowBlur = star.size * 4;
         ctx.shadowColor = `rgba(0, 210, 255, ${alpha * 0.5})`;
