@@ -18,6 +18,7 @@ const Services = lazy(() => import("./pages/Services"));
 const Work = lazy(() => import("./pages/Work"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const Blog = lazy(() => import("./pages/Blog"));
+const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
 const GetStarted = lazy(() => import("./pages/GetStarted"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -40,6 +41,7 @@ const AnimatedRoutes = () => {
         <Route path="/work" element={<PageTransition><Work /></PageTransition>} />
         <Route path="/work/:id" element={<PageTransition><ProjectDetail /></PageTransition>} />
         <Route path="/blog" element={<PageTransition><Blog /></PageTransition>} />
+        <Route path="/blog/:slug" element={<PageTransition><BlogDetail /></PageTransition>} />
         <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
         <Route path="/get-started" element={<PageTransition><GetStarted /></PageTransition>} />
         <Route path="/privacy-policy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
