@@ -191,7 +191,25 @@ const Contact = () => {
                       className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
                       placeholder="john@example.com"
                     />
-                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium mb-2"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-card/50 border border-border/50 rounded-xl focus:outline-none focus:border-primary/50 transition-colors"
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
                 </div>
 
                 <div>
