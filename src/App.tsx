@@ -10,6 +10,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { AppointmentBooking } from "@/components/AppointmentBooking";
 import { StarField } from "@/components/StarField";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 
 import { PageLoader } from "@/components/PageLoader";
 
@@ -56,21 +57,28 @@ const AnimatedRoutes = () => {
   );
 };
 
+const SmoothScrollProvider = ({ children }: { children: React.ReactNode }) => {
+  useSmoothScroll();
+  return <>{children}</>;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <StarField />
-        <div className="relative" style={{ zIndex: 2 }}>
-          <ScrollProgress />
-          <ScrollToTop />
-          <Suspense fallback={<PageLoader />}>
-            <AnimatedRoutes />
-          </Suspense>
-          <AppointmentBooking />
-        </div>
+        <SmoothScrollProvider>
+          <StarField />
+          <div className="relative" style={{ zIndex: 2 }}>
+            <ScrollProgress />
+            <ScrollToTop />
+            <Suspense fallback={<PageLoader />}>
+              <AnimatedRoutes />
+            </Suspense>
+            <AppointmentBooking />
+          </div>
+        </SmoothScrollProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
