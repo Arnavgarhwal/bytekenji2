@@ -302,4 +302,16 @@
       transform: translateY(-12px) rotateX(-2deg) rotateY(1deg);
     }
   }
+
+  /* 3D Scroll System */
+  .scroll-3d-container {
+    transform-style: preserve-3d;
+  }
+
+  .scroll-3d-perspective {
+    perspective: 1200px;
+    perspective-origin: center center;
+    transform-style: preserve-3d;
+    overflow: visible;
+  }
 }
