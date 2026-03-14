@@ -10,6 +10,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { AppointmentBooking } from "@/components/AppointmentBooking";
 import { StarField } from "@/components/StarField";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 
 import { PageLoader } from "@/components/PageLoader";
 
