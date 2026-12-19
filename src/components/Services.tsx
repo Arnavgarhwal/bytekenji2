@@ -85,7 +85,7 @@ export const Services = () => {
         </ScrollReveal>
 
         <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
-          {services.map((service) => (
+          {services.slice(0, 6).map((service) => (
             <StaggerItem key={service.title}>
               <div className="group p-8 rounded-2xl bg-card/80 backdrop-blur-sm border border-border hover:border-primary/50 card-hover cursor-pointer h-full">
                 <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
