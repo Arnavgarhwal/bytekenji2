@@ -169,8 +169,8 @@ const Contact = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "hello.drizzlai@gmail.com",
-      href: "mailto:hello.drizzlai@gmail.com",
+      value: "team@bytekenji.in",
+      href: "mailto:team@bytekenji.in",
     },
     {
       icon: MapPin,

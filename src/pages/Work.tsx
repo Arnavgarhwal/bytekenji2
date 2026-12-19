@@ -64,7 +64,7 @@ const categories = ["All", "Web App", "Website", "Web Design", "UI/UX Design", "
 // Testimonials
 const testimonials = [
   {
-    quote: "DrizzlAi brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
+    quote: "ByteKenji brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
     author: "Sudarshan Mohan Nikam",
     role: "CEO & Founder, Linecraft Studios",
     image: sudarshanNikam,

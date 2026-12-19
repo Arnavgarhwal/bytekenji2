@@ -64,7 +64,7 @@ export const Contact = () => {
                       </div>
                       <div>
                         <div className="text-sm text-muted-foreground">Email Us</div>
-                        <div className="font-medium">hello.drizzlai@gmail.com</div>
+                        <div className="font-medium">team@bytekenji.in</div>
                       </div>
                     </div>
                   </StaggerItem>

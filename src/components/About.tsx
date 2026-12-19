@@ -44,7 +44,7 @@ export const About = () => {
 
             <ScrollReveal animation="slideUp" delay={0.1}>
               <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                At DrizzlAi, we're passionate about creating digital experiences that leave lasting impressions.
+                At ByteKenji, we're passionate about creating digital experiences that leave lasting impressions.
                 Our team of designers and developers work together to transform your ideas into stunning,
                 functional websites that drive real results.
               </p>

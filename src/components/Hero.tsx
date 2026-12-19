@@ -17,7 +17,7 @@ export const Hero = () => {
           {/* Heading */}
           <ScrollReveal animation="scale" duration={0.8}>
             <h1 className="font-display text-5xl md:text-7xl font-bold leading-tight">
-              <span className="gradient-text">DrizzlAi</span>
+              <span className="gradient-text">ByteKenji</span>
             </h1>
           </ScrollReveal>
 

@@ -48,7 +48,7 @@ const PrivacyPolicy = () => {
                   <p className="text-muted-foreground leading-relaxed">
                     We use the information we collect to provide, maintain, and improve our services, 
                     respond to your inquiries, send you updates about your projects, and communicate 
-                    with you about promotions, upcoming events, and other news about DrizzlAi.
+                    with you about promotions, upcoming events, and other news about ByteKenji.
                   </p>
                 </div>
 
@@ -93,8 +93,8 @@ const PrivacyPolicy = () => {
                   <h2 className="text-2xl font-display font-bold text-foreground mb-4">7. Contact Us</h2>
                   <p className="text-muted-foreground leading-relaxed">
                     If you have any questions about this Privacy Policy, please contact us at{" "}
-                    <a href="mailto:hello.drizzlai@gmail.com" className="text-primary hover:underline">
-                      hello.drizzlai@gmail.com
+                    <a href="mailto:team@bytekenji.in" className="text-primary hover:underline">
+                      team@bytekenji.in
                     </a>
                   </p>
                 </div>

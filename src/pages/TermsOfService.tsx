@@ -37,7 +37,7 @@ const TermsOfService = () => {
                 <div>
                   <h2 className="text-2xl font-display font-bold text-foreground mb-4">1. Acceptance of Terms</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    By accessing and using DrizzlAi's services, you accept and agree to be bound by these 
+                    By accessing and using ByteKenji's services, you accept and agree to be bound by these 
                     Terms of Service. If you do not agree to these terms, please do not use our services.
                   </p>
                 </div>
@@ -45,7 +45,7 @@ const TermsOfService = () => {
                 <div>
                   <h2 className="text-2xl font-display font-bold text-foreground mb-4">2. Services</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    DrizzlAi provides web design, UI/UX design, development, and branding services. 
+                    ByteKenji provides web design, UI/UX design, development, and branding services. 
                     The specific scope, deliverables, timeline, and pricing for each project will be 
                     outlined in a separate agreement or proposal.
                   </p>
@@ -72,7 +72,7 @@ const TermsOfService = () => {
                 <div>
                   <h2 className="text-2xl font-display font-bold text-foreground mb-4">5. Intellectual Property</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    Upon full payment, clients receive ownership of the final deliverables. DrizzlAi 
+                    Upon full payment, clients receive ownership of the final deliverables. ByteKenji 
                     retains the right to display completed work in our portfolio and promotional materials 
                     unless otherwise agreed in writing.
                   </p>
@@ -89,7 +89,7 @@ const TermsOfService = () => {
                 <div>
                   <h2 className="text-2xl font-display font-bold text-foreground mb-4">7. Limitation of Liability</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    DrizzlAi shall not be liable for any indirect, incidental, or consequential damages 
+                    ByteKenji shall not be liable for any indirect, incidental, or consequential damages 
                     arising from the use of our services. Our total liability shall not exceed the amount 
                     paid by the client for the specific service in question.
                   </p>
@@ -107,8 +107,8 @@ const TermsOfService = () => {
                   <h2 className="text-2xl font-display font-bold text-foreground mb-4">9. Contact</h2>
                   <p className="text-muted-foreground leading-relaxed">
                     For questions about these Terms of Service, please contact us at{" "}
-                    <a href="mailto:hello.drizzlai@gmail.com" className="text-primary hover:underline">
-                      hello.drizzlai@gmail.com
+                    <a href="mailto:team@bytekenji.in" className="text-primary hover:underline">
+                      team@bytekenji.in
                     </a>
                   </p>
                 </div>

@@ -226,7 +226,7 @@ export const PageLoader = () => {
                 }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               >
-                <span className="text-primary-foreground font-display font-bold text-4xl">D</span>
+                <span className="text-primary-foreground font-display font-bold text-4xl">B</span>
               </motion.div>
             </motion.div>
 
@@ -236,11 +236,11 @@ export const PageLoader = () => {
               initial="hidden"
               animate="visible"
             >
-              {"DrizzlAi".split("").map((letter, i) => (
+              {"ByteKenji".split("").map((letter, i) => (
                 <motion.span
                   key={i}
                   className={`font-display font-bold text-3xl md:text-4xl ${
-                    i >= 6 ? "gradient-text" : "text-foreground"
+                    i >= 4 ? "gradient-text" : "text-foreground"
                   }`}
                   variants={{
                     hidden: { opacity: 0, y: 20, rotateX: -90 },

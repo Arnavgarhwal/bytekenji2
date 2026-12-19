@@ -10,7 +10,7 @@ const videoTestimonial = {
   company: "Linecraft Studios",
   thumbnail: sudarshanNikam,
   videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-  quote: "DrizzlAi brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
+  quote: "ByteKenji brought our creative vision to life with exceptional quality and professionalism. Their understanding of storytelling and digital craft is truly outstanding.",
   rating: 5,
 };
 

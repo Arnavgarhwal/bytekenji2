@@ -100,7 +100,7 @@ const manualWork = [
 "No ongoing optimization"];
 
 
-const drizzlaiSolutions = [
+const byteKenjiSolutions = [
 "Custom designs tailored to you",
 "Rapid prototyping & delivery",
 "Unlimited revisions included",
@@ -111,7 +111,7 @@ const drizzlaiSolutions = [
 
 // Timeline data
 const timeline = [
-{ year: "2024", title: "The Beginning", description: "DrizzlAi was founded in Mumbai with a vision to transform digital experiences." },
+{ year: "2024", title: "The Beginning", description: "ByteKenji was founded in Mumbai with a vision to transform digital experiences." },
 { year: "2025", title: "Growing Strong", description: "Expanded our team and completed 25+ successful projects for clients across India." },
 { year: "2026", title: "The Future", description: "Scaling globally while maintaining our commitment to quality and innovation." }];
 
@@ -293,7 +293,7 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
             
-            DrizzlAi helps businesses transform their digital presence with stunning designs and seamless user experiences.
+            ByteKenji helps businesses transform their digital presence with stunning designs and seamless user experiences.
           </motion.p>
         </div>
 
@@ -374,7 +374,7 @@ const About = () => {
               Who We Are
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
-              DrizzlAi is a team of innovators dedicated to making web design simple and effective. 
+              ByteKenji is a team of innovators dedicated to making web design simple and effective. 
               We help businesses create stunning digital experiences that drive growth and engagement.
             </motion.p>
           </div>
@@ -416,7 +416,7 @@ const About = () => {
           <div className="text-center max-w-3xl mx-auto mb-20">
             <SectionBadge>Our Values</SectionBadge>
             <motion.h2 variants={fadeInUp} className="font-display text-4xl md:text-5xl font-bold mb-6">
-              The Values Behind DrizzlAi
+              The Values Behind ByteKenji
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
               Our values shape everything we do. From innovation to integrity, we're committed to building solutions that empower businesses and drive real impact.
@@ -480,16 +480,16 @@ const About = () => {
               </ul>
             </motion.div>
 
-            {/* DrizzlAi */}
+            {/* ByteKenji */}
             <motion.div
               variants={fadeInUp}
               className="relative group">
               
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl blur-xl" />
               <div className="relative bg-card/60 border border-primary/30 rounded-2xl p-8">
-                <h3 className="font-display text-2xl font-semibold mb-8 gradient-text">DrizzlAi Solutions</h3>
+                <h3 className="font-display text-2xl font-semibold mb-8 gradient-text">ByteKenji Solutions</h3>
                 <ul className="space-y-4">
-                  {drizzlaiSolutions.map((item) =>
+                  {byteKenjiSolutions.map((item) =>
                   <li key={item} className="flex items-center gap-4 text-foreground">
                       <Check className="w-5 h-5 text-primary flex-shrink-0" />
                       <span>{item}</span>
@@ -510,7 +510,7 @@ const About = () => {
           <div className="text-center max-w-3xl mx-auto mb-20">
             <SectionBadge>Our Journey</SectionBadge>
             <motion.h2 variants={fadeInUp} className="font-display text-4xl md:text-5xl font-bold mb-6">
-              The DrizzlAi Story
+              The ByteKenji Story
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
               From a small idea to a growing digital agency — here's how we got here.
@@ -557,7 +557,7 @@ const About = () => {
           <div className="text-center max-w-3xl mx-auto mb-20">
             <SectionBadge>Our Team</SectionBadge>
             <motion.h2 variants={fadeInUp} className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Meet the Minds Behind DrizzlAi
+              Meet the Minds Behind ByteKenji
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
               We bring together creativity and technology to create stunning digital solutions.

@@ -102,13 +102,13 @@ const Support = () => {
                 </h2>
                 <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.1}>
                   <StaggerItem>
-                    <a href="mailto:hello.drizzlai@gmail.com" className="flex flex-col items-center gap-3 group">
+                    <a href="mailto:team@bytekenji.in" className="flex flex-col items-center gap-3 group">
                       <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                         <Mail className="w-5 h-5 text-primary" />
                       </div>
                       <div className="text-center">
                         <div className="text-sm text-muted-foreground">Email</div>
-                        <div className="font-medium text-sm group-hover:text-primary transition-colors">hello.drizzlai@gmail.com</div>
+                        <div className="font-medium text-sm group-hover:text-primary transition-colors">team@bytekenji.in</div>
                       </div>
                     </a>
                   </StaggerItem>

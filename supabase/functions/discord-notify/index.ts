@@ -57,7 +57,7 @@ const handler = async (req: Request): Promise<Response> => {
           { name: "💬 Message", value: data.message || "No message", inline: false },
         ],
         timestamp: new Date().toISOString(),
-        footer: { text: "DrizzlAi Booking System" },
+        footer: { text: "ByteKenji Booking System" },
       };
     } else if (type === "inquiry") {
       embed = {
@@ -72,7 +72,7 @@ const handler = async (req: Request): Promise<Response> => {
           { name: "📝 Project Details", value: data.message || "No details", inline: false },
         ],
         timestamp: new Date().toISOString(),
-        footer: { text: "DrizzlAi Get Started Form" },
+        footer: { text: "ByteKenji Get Started Form" },
       };
     } else if (type === "contact") {
       embed = {
@@ -85,12 +85,12 @@ const handler = async (req: Request): Promise<Response> => {
           { name: "💬 Message", value: data.message || "No message", inline: false },
         ],
         timestamp: new Date().toISOString(),
-        footer: { text: "DrizzlAi Website" },
+        footer: { text: "ByteKenji Website" },
       };
     }
 
     const discordPayload = {
-      username: "DrizzlAi Bot",
+      username: "ByteKenji Bot",
       avatar_url: "https://i.imgur.com/4M34hi2.png",
       embeds: [embed],
     };
