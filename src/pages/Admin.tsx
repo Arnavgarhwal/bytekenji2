@@ -1,13 +1,14 @@
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, KeyRound, LogOut, MailPlus, ShieldCheck, ShieldEllipsis } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const INITIAL_ADMIN_EMAIL = "arnavgarhwal@gmail.com";
 type Stage = "loading" | "signed-out" | "checking" | "enroll" | "verify" | "recovery" | "recovery-codes" | "ready" | "denied" | "error";
-type RecoveryCodeRow = { email: string; created_at: string; accepted_at: string | null };
+type StaffInvitationRow = { email: string; created_at: string; accepted_at: string | null };
 
 const bytesToHex = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
@@ -23,6 +24,7 @@ const Admin = () => {
   const [stage, setStage] = useState<Stage>("loading");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [signInLinkSent, setSignInLinkSent] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [role, setRole] = useState<"admin" | "staff" | "">("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -33,9 +35,9 @@ const Admin = () => {
   const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
   const [recoveryAccepted, setRecoveryAccepted] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
-  const [invitations, setInvitations] = useState<RecoveryCodeRow[]>([]);
   const [inviteSaved, setInviteSaved] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     let active = true;
@@ -134,17 +136,42 @@ const Admin = () => {
     return () => { active = false; };
   }, [userEmail, refreshKey]);
 
-  const loadInvitations = useCallback(async () => {
-    const { data, error } = await (supabase as any)
-      .from("staff_invitations")
-      .select("email, created_at, accepted_at")
-      .order("created_at", { ascending: false });
-    if (!error) setInvitations(data ?? []);
-  }, []);
+  const invitationsQuery = useQuery({
+    queryKey: ["admin-staff-invitations", userEmail],
+    enabled: stage === "ready" && role === "admin",
+    queryFn: async () => {
+      const { data, error } = await (supabase as any)
+        .from("staff_invitations")
+        .select("email, created_at, accepted_at")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as StaffInvitationRow[];
+    },
+  });
 
-  useEffect(() => {
-    if (stage === "ready" && role === "admin") void loadInvitations();
-  }, [stage, role, loadInvitations]);
+  const inviteMutation = useMutation({
+    mutationFn: async (targetEmail: string) => {
+      const { data: accountFound, error } = await (supabase as any).rpc("invite_staff", { p_email: targetEmail });
+      if (error) throw error;
+      const { error: mailError } = await supabase.auth.signInWithOtp({
+        email: targetEmail,
+        options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/admin` },
+      });
+      return { accountFound: Boolean(accountFound), emailLinkSent: !mailError };
+    },
+    onSuccess: async ({ accountFound, emailLinkSent }) => {
+      setInviteSaved(emailLinkSent);
+      setInviteEmail("");
+      setErrorMessage(emailLinkSent
+        ? ""
+        : "The staff email is registered, but no sign-in link could be sent. First add or invite this email under Lovable Cloud → Users, then return here to send the link.");
+      if (emailLinkSent && !accountFound) {
+        setErrorMessage("The access link was sent. The staff role becomes active after the invited account accepts it.");
+      }
+      await queryClient.invalidateQueries({ queryKey: ["admin-staff-invitations", userEmail] });
+    },
+    onError: (error: Error) => setErrorMessage(error.message || "Could not register this staff email."),
+  });
 
   const handleSignIn = async (event: FormEvent) => {
     event.preventDefault();
@@ -186,7 +213,7 @@ const Admin = () => {
     event.preventDefault();
     setErrorMessage("");
     const { data: ok, error } = await (supabase as any).rpc("redeem_my_mfa_recovery_code", {
-      p_code_hash: await hashCode(recoveryInput.trim().replace(/\s/g, "").toLowerCase()),
+      p_code_hash: await hashCode(recoveryInput.trim().replace(/\s/g, "").toUpperCase()),
     });
     if (error || !ok) {
       setErrorMessage("That recovery code is invalid or has already been used.");
@@ -214,14 +241,22 @@ const Admin = () => {
     event.preventDefault();
     setInviteSaved(false);
     const normalizedEmail = inviteEmail.trim().toLowerCase();
-    const { error } = await (supabase as any).from("staff_invitations").upsert({ email: normalizedEmail, role: "staff", created_by: (await supabase.auth.getUser()).data.user?.id }, { onConflict: "email" });
+    setErrorMessage("");
+    inviteMutation.mutate(normalizedEmail);
+  };
+
+  const sendSignInLink = async () => {
+    setErrorMessage("");
+    setSignInLinkSent(false);
+    const { error } = await supabase.auth.signInWithOtp({
+      email: email.trim().toLowerCase(),
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/admin` },
+    });
     if (error) {
-      setErrorMessage(error.message);
+      setErrorMessage("We couldn't send a sign-in link. Check that this email has already been invited to the ByteKenji admin workspace.");
       return;
     }
-    setInviteEmail("");
-    setInviteSaved(true);
-    await loadInvitations();
+    setSignInLinkSent(true);
   };
 
   const signOut = async () => {
@@ -258,7 +293,11 @@ const Admin = () => {
               <Input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
               <Button type="submit" className="w-full">Sign in <ArrowRight className="ml-2 h-4 w-4" /></Button>
             </form>
-            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">First admin setup: create or invite {INITIAL_ADMIN_EMAIL} from Lovable Cloud → Users. Public self-signup is disabled.</p>
+            <div className="mt-5 border-t border-border pt-5">
+              <Button type="button" variant="outline" className="w-full" disabled={!email.trim()} onClick={sendSignInLink}>Email me a secure sign-in link</Button>
+              {signInLinkSent && <p role="status" className="mt-3 text-sm text-primary">Check your inbox for a one-time sign-in link.</p>}
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">First admin setup: invite {INITIAL_ADMIN_EMAIL} from Lovable Cloud → Users. Public self-signup is disabled; only accounts already invited there can sign in.</p>
           </section>
         )}
 
@@ -330,15 +369,16 @@ const Admin = () => {
             {role === "admin" && (
               <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
                 <h2 className="font-display text-xl font-semibold">Invite staff</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Register a staff email here, then send its invitation from Lovable Cloud → Users. The account receives staff access only after the invited user signs in and completes TOTP setup.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Register a staff email and send it a one-time sign-in link. For security, first add or invite the email in Lovable Cloud → Users; self-registration is disabled. Staff access remains locked until TOTP setup and recovery codes are completed.</p>
                 <form onSubmit={createStaffInvitation} className="mt-5 flex flex-col gap-3 sm:flex-row">
                   <Input type="email" aria-label="Staff email address" placeholder="staff@example.com" required value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} />
-                  <Button type="submit" className="shrink-0"><MailPlus className="mr-2 h-4 w-4" /> Register staff email</Button>
+                  <Button type="submit" className="shrink-0" disabled={inviteMutation.isPending}><MailPlus className="mr-2 h-4 w-4" /> {inviteMutation.isPending ? "Sending…" : "Register and send link"}</Button>
                 </form>
-                {inviteSaved && <p role="status" className="mt-4 text-sm text-primary">Staff email registered. Now send the invitation from Lovable Cloud → Users → Add user → Send invitation.</p>}
+                {inviteSaved && <p role="status" className="mt-4 text-sm text-primary">A one-time sign-in link was sent. The staff member must verify it and finish TOTP and recovery-code setup before opening tools.</p>}
                 <div className="mt-7 border-t border-border pt-5">
-                  <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-semibold">Staff invitations</h3><Button variant="ghost" size="sm" onClick={() => void loadInvitations()}>Refresh</Button></div>
-                  {invitations.length ? <ul className="space-y-2">{invitations.map((invite) => <li key={invite.email} className="flex flex-wrap justify-between gap-2 rounded-lg bg-background px-3 py-2 text-sm"><span>{invite.email}</span><span className={invite.accepted_at ? "text-primary" : "text-muted-foreground"}>{invite.accepted_at ? "Staff access active" : "Invitation pending"}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">No staff invitations yet.</p>}
+                  <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-semibold">Staff invitations</h3><Button variant="ghost" size="sm" onClick={() => void invitationsQuery.refetch()}>Refresh</Button></div>
+                  {invitationsQuery.isError && <p role="alert" className="mb-3 text-sm text-destructive">Could not load the invitation list. Refresh and try again.</p>}
+                  {invitationsQuery.isLoading ? <p aria-live="polite" className="text-sm text-muted-foreground">Loading invitations…</p> : (invitationsQuery.data ?? []).length ? <ul className="space-y-2">{invitationsQuery.data!.map((invite) => <li key={invite.email} className="flex flex-wrap justify-between gap-2 rounded-lg bg-background px-3 py-2 text-sm"><span>{invite.email}</span><span className={invite.accepted_at ? "text-primary" : "text-muted-foreground"}>{invite.accepted_at ? "Account linked · MFA required" : "Invitation pending"}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">No staff invitations yet.</p>}
                 </div>
               </section>
             )}

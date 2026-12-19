@@ -130,6 +130,7 @@ export type Database = {
         Returns: boolean
       }
       has_staff_access: { Args: { _user_id: string }; Returns: boolean }
+      invite_staff: { Args: { p_email: string }; Returns: boolean }
       redeem_my_mfa_recovery_code: {
         Args: { p_code_hash: string }
         Returns: boolean
