@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useCallback } from "react";
+import byteKenjiLogo from "@/assets/bytekenji-logo.asset.json";
 
 const playStartupSound = () => {
   try {
@@ -215,8 +216,10 @@ export const PageLoader = () => {
               </motion.div>
 
               {/* Logo container */}
-              <motion.div
-                className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center shadow-lg"
+              <motion.img
+                src={byteKenjiLogo.url}
+                alt="ByteKenji"
+                className="relative w-20 h-20 rounded-2xl bg-background object-contain p-2 shadow-lg"
                 animate={{
                   boxShadow: [
                     "0 0 20px hsl(var(--primary) / 0.3)",
@@ -225,9 +228,7 @@ export const PageLoader = () => {
                   ],
                 }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <span className="text-primary-foreground font-display font-bold text-4xl">B</span>
-              </motion.div>
+              />
             </motion.div>
 
             {/* Brand name with staggered letter animation */}

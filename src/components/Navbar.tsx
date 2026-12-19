@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import byteKenjiLogo from "@/assets/bytekenji-logo.asset.json";
 
 const navLinks = [
   { key: "services", href: "/services", isHash: false },
@@ -35,9 +36,11 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo with 3D effect */}
           <Link to="/" className="flex items-center gap-3 group perspective-1000">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] transform transition-all duration-500 group-hover:rotate-y-12 group-hover:scale-110 group-hover:shadow-[0_20px_40px_hsl(var(--primary)/0.4)]">
-              <span className="text-primary-foreground font-display font-bold text-xl">B</span>
-            </div>
+            <img
+              src={byteKenjiLogo.url}
+              alt="ByteKenji"
+              className="w-11 h-11 rounded-xl object-contain bg-background p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_20px_40px_hsl(var(--primary)/0.4)]"
+            />
             <span className="font-display font-bold text-xl text-foreground transition-all duration-300 group-hover:text-primary group-hover:tracking-wider">
               ByteKenji
             </span>

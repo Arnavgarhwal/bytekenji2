@@ -33,9 +33,6 @@ export const ScrollTunnel = () => {
         }}
       />
 
-      {/* Radial depth vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,hsl(var(--background))_80%)]" />
-
       {/* Side perspective lines */}
       {[...Array(6)].map((_, i) => {
         const offset = (i - 2.5) * 18;

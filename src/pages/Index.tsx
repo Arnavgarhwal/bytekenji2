@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
-import { Directors } from "@/components/Directors";
 import { About } from "@/components/About";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
@@ -27,10 +26,6 @@ const Index = () => {
       
       <Scroll3DSection effect="tiltIn" intensity={0.7}>
         <Work />
-      </Scroll3DSection>
-      
-      <Scroll3DSection effect="flipIn" intensity={0.5}>
-        <Directors />
       </Scroll3DSection>
       
       <Scroll3DSection effect="rotateY" intensity={0.6}>

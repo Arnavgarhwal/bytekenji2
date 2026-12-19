@@ -2,15 +2,13 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import {
   BarChart3, Clock, Zap, Lightbulb, Shield, Rocket, Users,
-  Check, X, ArrowRight, Linkedin, Calendar } from
+  Check, X, ArrowRight, Calendar } from
 "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import arnavPhoto from "@/assets/arnav-garhwal.png";
-import sudarshanPhoto from "@/assets/sudarshan-nikam.png";
 
 // Animation variants
 const fadeInUp = {
@@ -114,22 +112,6 @@ const timeline = [
 { year: "2024", title: "The Beginning", description: "ByteKenji was founded in Mumbai with a vision to transform digital experiences." },
 { year: "2025", title: "Growing Strong", description: "Expanded our team and completed 25+ successful projects for clients across India." },
 { year: "2026", title: "The Future", description: "Scaling globally while maintaining our commitment to quality and innovation." }];
-
-
-// Team data
-const team = [
-{
-  name: "Arnav Garhwal",
-  role: "CEO & Founder",
-  image: arnavPhoto,
-  linkedin: "https://www.linkedin.com/in/arnavgarhwal/"
-},
-{
-  name: "Sudarshan Mohon Nikam",
-  role: "CTO & Co-Founder",
-  image: sudarshanPhoto,
-  linkedin: "https://www.linkedin.com/in/vedantchavan0501"
-}];
 
 
 const About = () => {
@@ -545,76 +527,6 @@ const About = () => {
                 </div>
 
                 <div className="flex-1 hidden md:block" />
-              </motion.div>
-            )}
-          </motion.div>
-        </div>
-      </AnimatedSection>
-
-      {/* Team Section */}
-      <AnimatedSection className="py-32 relative">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <SectionBadge>Our Team</SectionBadge>
-            <motion.h2 variants={fadeInUp} className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Meet the Minds Behind ByteKenji
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
-              We bring together creativity and technology to create stunning digital solutions.
-            </motion.p>
-          </div>
-
-          <motion.div
-            variants={staggerContainer}
-            className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            
-            {team.map((member) =>
-            <motion.div
-              key={member.name}
-              variants={scaleIn}
-              whileHover={{ y: -10 }}
-              className="relative group">
-              
-                <div className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300">
-                  {/* Image Container */}
-                  <div className="aspect-[4/5] relative overflow-hidden bg-secondary">
-                    <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
-                  
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    
-                    {/* LinkedIn Button on Hover */}
-                    <motion.a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileHover={{ scale: 1.05 }}
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-2 rounded-full bg-background/90 backdrop-blur-sm border border-border/50 text-sm font-medium flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    
-                      View LinkedIn Profile
-                      <ArrowRight className="w-4 h-4" />
-                    </motion.a>
-                  </div>
-                  
-                  {/* Info */}
-                  <div className="p-6 flex items-center justify-between">
-                    <div>
-                      <h3 className="font-display text-xl font-semibold">{member.name}</h3>
-                      <p className="text-muted-foreground text-sm">{member.role}</p>
-                    </div>
-                    <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center hover:bg-primary/20 transition-colors">
-                    
-                      <Linkedin className="w-5 h-5 text-muted-foreground" />
-                    </a>
-                  </div>
-                </div>
               </motion.div>
             )}
           </motion.div>

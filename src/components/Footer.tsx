@@ -1,5 +1,6 @@
 import { Github, Linkedin, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import byteKenjiLogo from "@/assets/bytekenji-logo.asset.json";
 
 // X (formerly Twitter) icon component
 const XIcon = ({ className }: { className?: string }) => (
@@ -11,7 +12,7 @@ const XIcon = ({ className }: { className?: string }) => (
 const socialLinks = [
   { icon: XIcon, href: "https://x.com/DrizzlAi", label: "X" },
   { icon: Github, href: "https://github.com/DrizzlAi", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/drizzlai/", label: "LinkedIn" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/bytekenji/", label: "LinkedIn" },
   { icon: Instagram, href: "https://www.instagram.com/drizzlai/", label: "Instagram" },
 ];
 
@@ -49,12 +50,10 @@ export const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold text-lg">D</span>
-              </div>
+            <Link to="/" className="flex items-center gap-2 mb-6">
+              <img src={byteKenjiLogo.url} alt="ByteKenji" className="w-10 h-10 rounded-xl object-contain bg-background p-1" />
               <span className="font-display font-bold text-xl">ByteKenji</span>
-            </a>
+            </Link>
             <p className="text-muted-foreground mb-6 max-w-sm">
               Transforming ideas into stunning digital experiences. Let's create something amazing together.
             </p>
