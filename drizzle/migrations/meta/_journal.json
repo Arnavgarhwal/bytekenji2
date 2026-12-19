@@ -1,20 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1797665251955,
-      "tag": "0000_secure_staff_invitations",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797667279177,
-      "tag": "0001_registered_staff_email_check",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
