@@ -6,7 +6,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-const INITIAL_ADMIN_EMAIL = "arnavgarhwal@gmail.com";
 type Stage = "loading" | "signed-out" | "checking" | "enroll" | "verify" | "recovery" | "recovery-codes" | "ready" | "denied" | "error";
 type StaffInvitationRow = { email: string; created_at: string; accepted_at: string | null };
 
@@ -24,7 +23,8 @@ const Admin = () => {
   const [stage, setStage] = useState<Stage>("loading");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [signInLinkSent, setSignInLinkSent] = useState(false);
+  const [passwordMode, setPasswordMode] = useState(false);
+  const [passwordLinkSent, setPasswordLinkSent] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [role, setRole] = useState<"admin" | "staff" | "">("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -64,14 +64,17 @@ const Admin = () => {
         return;
       }
 
-      if (user.email?.toLowerCase() === INITIAL_ADMIN_EMAIL) {
-        await (supabase as any).rpc("bootstrap_initial_admin");
-      }
-      const { data: roleRow, error: roleError } = await (supabase as any)
+      const readRole = () => (supabase as any)
         .from("user_roles")
         .select("role")
         .eq("user_id", user.id)
         .maybeSingle();
+      let { data: roleRow, error: roleError } = await readRole();
+      if (!roleError && !roleRow?.role) {
+        // The backend decides who the first administrator is; the address never ships to the browser.
+        const { data: granted } = await (supabase as any).rpc("bootstrap_initial_admin");
+        if (granted) ({ data: roleRow, error: roleError } = await readRole());
+      }
       if (!active) return;
       if (roleError || !roleRow?.role) {
         setStage("denied");
@@ -245,18 +248,18 @@ const Admin = () => {
     inviteMutation.mutate(normalizedEmail);
   };
 
-  const sendSignInLink = async () => {
+  const sendPasswordLink = async (event: FormEvent) => {
+    event.preventDefault();
     setErrorMessage("");
-    setSignInLinkSent(false);
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim().toLowerCase(),
-      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/admin` },
+    setPasswordLinkSent(false);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      redirectTo: `${window.location.origin}/reset-password`,
     });
     if (error) {
-      setErrorMessage("We couldn't send a sign-in link. Check that this email has already been invited to the ByteKenji admin workspace.");
+      setErrorMessage("We couldn't send the email just now. Please wait a minute and try again.");
       return;
     }
-    setSignInLinkSent(true);
+    setPasswordLinkSent(true);
   };
 
   const signOut = async () => {
@@ -286,18 +289,30 @@ const Admin = () => {
           <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <h2 className="font-display text-xl font-semibold">Sign in to continue</h2>
             <p className="mt-2 text-sm text-muted-foreground">Only invited ByteKenji staff can sign in. Multi-factor authentication is required before admin tools open.</p>
-            <form onSubmit={handleSignIn} className="mt-6 space-y-4">
-              <label className="block text-sm font-medium" htmlFor="admin-email">Email</label>
-              <Input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
-              <label className="block text-sm font-medium" htmlFor="admin-password">Password</label>
-              <Input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
-              <Button type="submit" className="w-full">Sign in <ArrowRight className="ml-2 h-4 w-4" /></Button>
-            </form>
-            <div className="mt-5 border-t border-border pt-5">
-              <Button type="button" variant="outline" className="w-full" disabled={!email.trim()} onClick={sendSignInLink}>Email me a secure sign-in link</Button>
-              {signInLinkSent && <p role="status" className="mt-3 text-sm text-primary">Check your inbox for a one-time sign-in link.</p>}
-            </div>
-            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">First admin setup: invite {INITIAL_ADMIN_EMAIL} from Lovable Cloud → Users. Public self-signup is disabled; only accounts already invited there can sign in.</p>
+            {!passwordMode ? (
+              <>
+                <form onSubmit={handleSignIn} className="mt-6 space-y-4">
+                  <label className="block text-sm font-medium" htmlFor="admin-email">Email</label>
+                  <Input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
+                  <label className="block text-sm font-medium" htmlFor="admin-password">Password</label>
+                  <Input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+                  <Button type="submit" className="w-full">Sign in <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                </form>
+                <p className="mt-4 text-xs text-muted-foreground">After your password, you'll be asked for the code from Google Authenticator.</p>
+                <button type="button" className="mt-4 text-sm text-primary underline" onClick={() => { setErrorMessage(""); setPasswordLinkSent(false); setPasswordMode(true); }}>Set or reset your password</button>
+              </>
+            ) : (
+              <>
+                <form onSubmit={sendPasswordLink} className="mt-6 space-y-4">
+                  <p className="text-sm text-muted-foreground">Enter your staff email and we'll send a link to choose a password.</p>
+                  <label className="block text-sm font-medium" htmlFor="password-email">Email</label>
+                  <Input id="password-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
+                  <Button type="submit" className="w-full">Email me a password link</Button>
+                </form>
+                {passwordLinkSent && <p role="status" className="mt-4 text-sm text-primary">If this email has staff access, a link to set your password is on its way. Check your inbox and spam folder.</p>}
+                <button type="button" className="mt-4 text-sm text-primary underline" onClick={() => { setErrorMessage(""); setPasswordMode(false); }}>Back to sign in</button>
+              </>
+            )}
           </section>
         )}
 
