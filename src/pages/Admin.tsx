@@ -1,13 +1,13 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, KeyRound, LogOut, MailPlus, ShieldCheck, ShieldEllipsis } from "lucide-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, ShieldCheck, ShieldEllipsis } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AdminWorkspace } from "@/components/admin/AdminWorkspace";
 
 type Stage = "loading" | "signed-out" | "checking" | "enroll" | "verify" | "recovery" | "recovery-codes" | "ready" | "denied" | "error";
-type StaffInvitationRow = { email: string; created_at: string; accepted_at: string | null };
 
 const bytesToHex = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
@@ -34,10 +34,7 @@ const Admin = () => {
   const [recoveryInput, setRecoveryInput] = useState("");
   const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
   const [recoveryAccepted, setRecoveryAccepted] = useState(false);
-  const [inviteEmail, setInviteEmail] = useState("");
-  const [inviteSaved, setInviteSaved] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const queryClient = useQueryClient();
 
   useEffect(() => {
     let active = true;
@@ -139,43 +136,6 @@ const Admin = () => {
     return () => { active = false; };
   }, [userEmail, refreshKey]);
 
-  const invitationsQuery = useQuery({
-    queryKey: ["admin-staff-invitations", userEmail],
-    enabled: stage === "ready" && role === "admin",
-    queryFn: async () => {
-      const { data, error } = await (supabase as any)
-        .from("staff_invitations")
-        .select("email, created_at, accepted_at")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as StaffInvitationRow[];
-    },
-  });
-
-  const inviteMutation = useMutation({
-    mutationFn: async (targetEmail: string) => {
-      const { data: accountFound, error } = await (supabase as any).rpc("invite_staff", { p_email: targetEmail });
-      if (error) throw error;
-      const { error: mailError } = await supabase.auth.signInWithOtp({
-        email: targetEmail,
-        options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/admin` },
-      });
-      return { accountFound: Boolean(accountFound), emailLinkSent: !mailError };
-    },
-    onSuccess: async ({ accountFound, emailLinkSent }) => {
-      setInviteSaved(emailLinkSent);
-      setInviteEmail("");
-      setErrorMessage(emailLinkSent
-        ? ""
-        : "The staff email is registered, but no sign-in link could be sent. First add or invite this email under Lovable Cloud → Users, then return here to send the link.");
-      if (emailLinkSent && !accountFound) {
-        setErrorMessage("The access link was sent. The staff role becomes active after the invited account accepts it.");
-      }
-      await queryClient.invalidateQueries({ queryKey: ["admin-staff-invitations", userEmail] });
-    },
-    onError: (error: Error) => setErrorMessage(error.message || "Could not register this staff email."),
-  });
-
   const handleSignIn = async (event: FormEvent) => {
     event.preventDefault();
     setErrorMessage("");
@@ -233,19 +193,12 @@ const Admin = () => {
     const { error } = await (supabase as any).rpc("replace_my_mfa_recovery_codes", { p_code_hashes: hashes });
     if (error) {
       setErrorMessage(error.message);
+      toast.error("Could not create new recovery codes. Please try again.");
       return;
     }
     setRecoveryCodes(codes);
     setRecoveryAccepted(false);
     setStage("recovery-codes");
-  };
-
-  const createStaffInvitation = async (event: FormEvent) => {
-    event.preventDefault();
-    setInviteSaved(false);
-    const normalizedEmail = inviteEmail.trim().toLowerCase();
-    setErrorMessage("");
-    inviteMutation.mutate(normalizedEmail);
   };
 
   const sendPasswordLink = async (event: FormEvent) => {
@@ -267,6 +220,10 @@ const Admin = () => {
     await supabase.auth.signOut();
     setStage("signed-out");
   };
+
+  if (stage === "ready" && role) {
+    return <AdminWorkspace userEmail={userEmail} role={role} onSignOut={signOut} onRegenerateCodes={saveNewRecoveryCodes} />;
+  }
 
   return (
     <main className="min-h-screen bg-background text-foreground px-5 py-12 md:py-20">
@@ -372,44 +329,6 @@ const Admin = () => {
             </label>
             <Button className="mt-5 w-full" disabled={!recoveryAccepted} onClick={() => setStage("ready")}>Continue to admin</Button>
           </section>
-        )}
-
-        {stage === "ready" && (
-          <div className="space-y-6">
-            <section className="rounded-2xl border border-primary/30 bg-card p-6 md:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div><p className="text-sm text-muted-foreground">Signed in as {userEmail}</p><p className="mt-1 font-semibold capitalize">{role} access · MFA verified</p></div>
-                <Button variant="outline" onClick={signOut}><LogOut className="mr-2 h-4 w-4" /> Sign out</Button>
-              </div>
-            </section>
-            {role === "admin" && (
-              <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
-                <h2 className="font-display text-xl font-semibold">Invite staff</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Register a staff email and send it a one-time sign-in link. For security, first add or invite the email in Lovable Cloud → Users; self-registration is disabled. Staff access remains locked until TOTP setup and recovery codes are completed.</p>
-                <form onSubmit={createStaffInvitation} className="mt-5 flex flex-col gap-3 sm:flex-row">
-                  <Input type="email" aria-label="Staff email address" placeholder="staff@example.com" required value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} />
-                  <Button type="submit" className="shrink-0" disabled={inviteMutation.isPending}><MailPlus className="mr-2 h-4 w-4" /> {inviteMutation.isPending ? "Sending…" : "Register and send link"}</Button>
-                </form>
-                {inviteSaved && <p role="status" className="mt-4 text-sm text-primary">A one-time sign-in link was sent. The staff member must verify it and finish TOTP and recovery-code setup before opening tools.</p>}
-                <div className="mt-7 border-t border-border pt-5">
-                  <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-semibold">Staff invitations</h3><Button variant="ghost" size="sm" onClick={() => void invitationsQuery.refetch()}>Refresh</Button></div>
-                  {invitationsQuery.isError && <p role="alert" className="mb-3 text-sm text-destructive">Could not load the invitation list. Refresh and try again.</p>}
-                  {invitationsQuery.isLoading ? <p aria-live="polite" className="text-sm text-muted-foreground">Loading invitations…</p> : (invitationsQuery.data ?? []).length ? <ul className="space-y-2">{invitationsQuery.data!.map((invite) => <li key={invite.email} className="flex flex-wrap justify-between gap-2 rounded-lg bg-background px-3 py-2 text-sm"><span>{invite.email}</span><span className={invite.accepted_at ? "text-primary" : "text-muted-foreground"}>{invite.accepted_at ? "Account linked · MFA required" : "Invitation pending"}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">No staff invitations yet.</p>}
-                </div>
-              </section>
-            )}
-            <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div><h2 className="font-display text-xl font-semibold">Recovery codes</h2><p className="mt-1 text-sm text-muted-foreground">Regenerate codes if you need to replace a lost set; unused codes are invalidated.</p></div>
-                <Button variant="outline" onClick={saveNewRecoveryCodes}><KeyRound className="mr-2 h-4 w-4" /> Regenerate codes</Button>
-              </div>
-            </section>
-            <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
-              <h2 className="font-display text-xl font-semibold">Document tools</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Offer letters and internship certificates will be available here after setup.</p>
-              <div className="mt-4 flex flex-wrap gap-3"><Button disabled variant="outline">Offer letters</Button><Button disabled variant="outline">Internship certificates</Button></div>
-            </section>
-          </div>
         )}
 
         {stage === "error" && <section className="rounded-2xl border border-destructive/40 bg-card p-6">Admin security setup needs attention. Please try again or sign out and sign back in.</section>}

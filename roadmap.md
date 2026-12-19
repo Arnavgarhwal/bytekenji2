@@ -1,5 +1,8 @@
 # Current Tasks
 
+- Fix admin sign-in for the first administrator on this remixed copy (no account existed in the new backend).
+- Document module: templates, offer letters, certificates, recommendation letters (no QR), public verification, dashboard, Add Staff header button.
+- Remix setup: DISCORD_WEBHOOK_URL and RESEND_API_KEY values need entering by the user.
 - Finish replacing public-facing DrizzlAi branding with ByteKenji, including the supplied contact email.
 - Add the uploaded ByteKenji logo and remove Director's Vision content and director references throughout the site.
 - Update LinkedIn to the correct professional profile and improve homepage text legibility.

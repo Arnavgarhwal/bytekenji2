@@ -14,6 +14,103 @@ export type Database = {
   }
   public: {
     Tables: {
+      document_templates: {
+        Row: {
+          created_at: string
+          created_by: string
+          doc_type: Database["public"]["Enums"]["document_type"]
+          html: string
+          id: string
+          name: string
+          placeholder_schema: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          doc_type: Database["public"]["Enums"]["document_type"]
+          html: string
+          id?: string
+          name: string
+          placeholder_schema?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          doc_type?: Database["public"]["Enums"]["document_type"]
+          html?: string
+          id?: string
+          name?: string
+          placeholder_schema?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      internship_documents: {
+        Row: {
+          consent_confirmed: boolean
+          created_at: string
+          created_by: string
+          doc_type: Database["public"]["Enums"]["document_type"]
+          form_data: NonNullable<Json>
+          id: string
+          issued_at: string | null
+          pdf_path: string | null
+          qr_enabled: boolean
+          recipient_name: string
+          reference_no: string
+          status: Database["public"]["Enums"]["document_status"]
+          template_id: string | null
+          updated_at: string
+          verification_code: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          consent_confirmed: boolean
+          created_at?: string
+          created_by?: string
+          doc_type: Database["public"]["Enums"]["document_type"]
+          form_data?: NonNullable<Json>
+          id?: string
+          issued_at?: string | null
+          pdf_path?: string | null
+          qr_enabled?: boolean
+          recipient_name: string
+          reference_no?: string
+          status?: Database["public"]["Enums"]["document_status"]
+          template_id?: string | null
+          updated_at?: string
+          verification_code?: string | null
+        }
+        Update: {
+          consent_confirmed?: boolean
+          created_at?: string
+          created_by?: string
+          doc_type?: Database["public"]["Enums"]["document_type"]
+          form_data?: NonNullable<Json>
+          id?: string
+          issued_at?: string | null
+          pdf_path?: string | null
+          qr_enabled?: boolean
+          recipient_name?: string
+          reference_no?: string
+          status?: Database["public"]["Enums"]["document_status"]
+          template_id?: string | null
+          updated_at?: string
+          verification_code?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "internship_documents_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "document_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mfa_recovery_codes: {
         Row: {
           code_hash: string
@@ -61,9 +158,12 @@ export type Database = {
           accepted_user_id: string | null
           created_at: string
           created_by: string
+          designation: string | null
           email: string
+          full_name: string | null
           id: string
           role: Database["public"]["Enums"]["app_role"]
+          signature: string | null
         }
         ComputedFields: never
         Insert: {
@@ -71,18 +171,24 @@ export type Database = {
           accepted_user_id?: string | null
           created_at?: string
           created_by: string
+          designation?: string | null
           email: string
+          full_name?: string | null
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          signature?: string | null
         }
         Update: {
           accepted_at?: string | null
           accepted_user_id?: string | null
           created_at?: string
           created_by?: string
+          designation?: string | null
           email?: string
+          full_name?: string | null
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          signature?: string | null
         }
         Relationships: []
       }
@@ -110,9 +216,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_staff: {
+        Args: {
+          p_designation: string
+          p_email: string
+          p_full_name: string
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_signature: string
+        }
+        Returns: boolean
+      }
+      bind_invited_account: { Args: { p_user_id: string }; Returns: boolean }
       bootstrap_initial_admin: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      document_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          doc_type: string
+          status: string
+          total: number
+        }[]
       }
       has_mfa_admin_access: {
         Args: Record<PropertyKey, never>
@@ -132,6 +257,14 @@ export type Database = {
       has_staff_access: { Args: { _user_id: string }; Returns: boolean }
       invite_staff: { Args: { p_email: string }; Returns: boolean }
       is_registered_staff_email: { Args: { p_email: string }; Returns: boolean }
+      list_signatories: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          designation: string
+          full_name: string
+          signature: string
+        }[]
+      }
       redeem_my_mfa_recovery_code: {
         Args: { p_code_hash: string }
         Returns: boolean
@@ -140,9 +273,24 @@ export type Database = {
         Args: { p_code_hashes: string[] }
         Returns: number
       }
+      verify_certificate: {
+        Args: { p_code: string }
+        Returns: {
+          internship_field: string
+          recipient_name: string
+          reference_no: string
+          status: string
+          tenure: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "staff"
+      document_status: "draft" | "issued" | "revoked" | "archived"
+      document_type:
+        | "offer_letter"
+        | "completion_certificate"
+        | "letter_of_recommendation"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -271,6 +419,12 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "staff"],
+      document_status: ["draft", "issued", "revoked", "archived"],
+      document_type: [
+        "offer_letter",
+        "completion_certificate",
+        "letter_of_recommendation",
+      ],
     },
   },
 } as const

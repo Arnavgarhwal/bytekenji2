@@ -37,6 +37,17 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
 
+  // A registered email may not have an account yet (public sign-up is off): create it so the link can be sent.
+  const { data: created, error: createError } = await admin.auth.admin.createUser({ email, email_confirm: true });
+  if (created?.user) {
+    const { error: bindError } = await admin.rpc("bind_invited_account", { p_user_id: created.user.id });
+    if (bindError) console.error("role binding failed", bindError.message);
+    console.log("account created for a registered email");
+  } else if (createError && createError.status !== 422 && !/already|exists|registered/i.test(createError.message)) {
+    console.error("account creation failed", createError.message);
+    return json({ error: "Could not process the request" }, 500);
+  }
+
   // The auth service only accepts redirect addresses on its allow list.
   const origin = req.headers.get("origin") ?? "";
   const redirectTo = /^https:\/\/|^http:\/\/localhost(:\d+)?$/.test(origin) ? `${origin}/reset-password` : undefined;
