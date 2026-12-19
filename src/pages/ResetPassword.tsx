@@ -95,7 +95,7 @@ const ResetPassword = () => {
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary"><KeyRound /></div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">ByteKenji</p>
-            <h1 className="font-display text-3xl font-bold md:text-4xl">Set your password</h1>
+            <h1 className="font-display text-3xl font-bold md:text-4xl">Reset your password</h1>
           </div>
         </header>
 

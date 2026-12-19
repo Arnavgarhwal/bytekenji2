@@ -252,8 +252,9 @@ const Admin = () => {
     event.preventDefault();
     setErrorMessage("");
     setPasswordLinkSent(false);
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-      redirectTo: `${window.location.origin}/reset-password`,
+    // The backend sends the link only to emails the administrator registered.
+    const { error } = await supabase.functions.invoke("request-password-reset", {
+      body: { email: email.trim().toLowerCase() },
     });
     if (error) {
       setErrorMessage("We couldn't send the email just now. Please wait a minute and try again.");
@@ -299,17 +300,17 @@ const Admin = () => {
                   <Button type="submit" className="w-full">Sign in <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </form>
                 <p className="mt-4 text-xs text-muted-foreground">After your password, you'll be asked for the code from Google Authenticator.</p>
-                <button type="button" className="mt-4 text-sm text-primary underline" onClick={() => { setErrorMessage(""); setPasswordLinkSent(false); setPasswordMode(true); }}>Set or reset your password</button>
+                <button type="button" className="mt-4 text-sm text-primary underline" onClick={() => { setErrorMessage(""); setPasswordLinkSent(false); setPasswordMode(true); }}>Reset your password</button>
               </>
             ) : (
               <>
                 <form onSubmit={sendPasswordLink} className="mt-6 space-y-4">
-                  <p className="text-sm text-muted-foreground">Enter your staff email and we'll send a link to choose a password.</p>
+                  <p className="text-sm text-muted-foreground">Enter the email your administrator registered and we'll send a link to reset your password.</p>
                   <label className="block text-sm font-medium" htmlFor="password-email">Email</label>
                   <Input id="password-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
-                  <Button type="submit" className="w-full">Email me a password link</Button>
+                  <Button type="submit" className="w-full">Send reset link</Button>
                 </form>
-                {passwordLinkSent && <p role="status" className="mt-4 text-sm text-primary">If this email has staff access, a link to set your password is on its way. Check your inbox and spam folder.</p>}
+                {passwordLinkSent && <p role="status" className="mt-4 text-sm text-primary">If this email is registered by the administrator, a reset link is on its way. Check your inbox and spam folder.</p>}
                 <button type="button" className="mt-4 text-sm text-primary underline" onClick={() => { setErrorMessage(""); setPasswordMode(false); }}>Back to sign in</button>
               </>
             )}
