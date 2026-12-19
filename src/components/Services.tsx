@@ -1,8 +1,38 @@
-import { Globe, Palette, Code, Layers, Zap, Shield } from "lucide-react";
+import { Globe, Palette, Code, Layers, Zap, Shield, Hospital, UsersRound, Banknote, Stethoscope, Smile, Headset } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
 import { FloatingParticles } from "@/components/ParallaxBackground";
 
 const services = [
+  {
+    icon: Hospital,
+    title: "Hospital Management System",
+    description: "Coordinate patient administration, appointments, billing, and hospital workflows in one system.",
+  },
+  {
+    icon: UsersRound,
+    title: "HR Management System",
+    description: "Simplify employee records, leave, attendance, and everyday human-resources operations.",
+  },
+  {
+    icon: Banknote,
+    title: "Loan Management System",
+    description: "Manage loan applications, repayments, and account workflows with a clear digital process.",
+  },
+  {
+    icon: Stethoscope,
+    title: "Clinic Management System",
+    description: "Organize clinic appointments, patient records, and administrative tasks in one place.",
+  },
+  {
+    icon: Smile,
+    title: "Dental Management System",
+    description: "Keep dental appointments, patient information, and clinic operations organized.",
+  },
+  {
+    icon: Headset,
+    title: "Receptionist Management System",
+    description: "Streamline front-desk check-ins, visitor records, and reception workflows.",
+  },
   {
     icon: Globe,
     title: "Web Design",
@@ -44,13 +74,13 @@ export const Services = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <ScrollReveal animation="slideUp" className="max-w-3xl mx-auto text-center mb-20">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">What We Do</span>
+          <span className="text-primary font-semibold text-sm uppercase tracking-wider">Automated Business Systems</span>
           <h2 className="font-display text-4xl md:text-5xl font-bold mt-4 mb-6">
-            Services That
-            <span className="gradient-text"> Transform</span>
+            Systems That
+            <span className="gradient-text"> Simplify Work</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            From concept to launch, we provide end-to-end digital solutions that elevate your brand.
+            Purpose-built management systems for healthcare, finance, people operations, and the front desk.
           </p>
         </ScrollReveal>
 
@@ -71,6 +101,26 @@ export const Services = () => {
             </StaggerItem>
           ))}
         </StaggerContainer>
+
+        <div className="mt-20">
+          <ScrollReveal animation="slideUp" className="max-w-3xl mx-auto text-center mb-10">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Additional Services</span>
+            <h3 className="font-display text-3xl md:text-4xl font-bold mt-4">Creative & Digital Services</h3>
+          </ScrollReveal>
+          <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
+            {services.slice(6).map((service) => (
+              <StaggerItem key={service.title}>
+                <div className="group p-8 rounded-2xl bg-card/80 border border-border hover:border-primary/50 card-hover h-full">
+                  <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
+                    <service.icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <h3 className="font-display text-xl font-semibold mb-3 group-hover:text-primary transition-colors">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
       </div>
     </section>
   );

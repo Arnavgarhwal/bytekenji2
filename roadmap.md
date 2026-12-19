@@ -12,3 +12,4 @@
 - Set arnavgarhwal@gmail.com as the initial site administrator.
 - Staff accounts use email and access role only; do not create a profiles table.
 - Generate documents under the issuer name ByteKenji; do not invent a street address.
+- Do not add best-effort app rate limits; custom throttling waits for explicit approval.

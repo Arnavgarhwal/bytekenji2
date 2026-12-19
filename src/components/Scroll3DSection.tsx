@@ -39,7 +39,7 @@ export const Scroll3DSection = ({
     useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0.85, 0.95, 1, 0.95, 0.85]),
     springConfig
   );
-  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.3, 0.7, 0.85, 1], [0, 0.5, 1, 1, 0.5, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.12, 0.22, 0.78, 0.88, 1], [1, 1, 1, 1, 1, 1]);
 
   const flipRotateX = useSpring(
     useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [45 * intensity, 10 * intensity, 0, -10 * intensity, -45 * intensity]),

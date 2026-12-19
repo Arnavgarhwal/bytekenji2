@@ -135,7 +135,7 @@ const Support = () => {
                       </div>
                       <div className="text-center">
                         <div className="text-sm text-muted-foreground">Instagram</div>
-                        <div className="font-medium text-sm group-hover:text-primary transition-colors">@drizzlai</div>
+                        <div className="font-medium text-sm group-hover:text-primary transition-colors">View Instagram profile</div>
                       </div>
                     </a>
                   </StaggerItem>
@@ -151,7 +151,7 @@ const Support = () => {
                       </div>
                       <div className="text-center">
                         <div className="text-sm text-muted-foreground">Twitter/X</div>
-                        <div className="font-medium text-sm group-hover:text-primary transition-colors">@DrizzlAi</div>
+                        <div className="font-medium text-sm group-hover:text-primary transition-colors">View X profile</div>
                       </div>
                     </a>
                   </StaggerItem>

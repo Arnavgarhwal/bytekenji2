@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { 
-  Palette, Code, Smartphone, Globe, Zap, Layers, 
+  Palette, Code, Smartphone, Globe, Zap, Layers, Hospital, UsersRound, Banknote, Stethoscope, Smile, Headset,
   ArrowRight, Check, Sparkles, Monitor, PenTool, Figma
 } from "lucide-react";
 import claudeLogo from "@/assets/tools/claude.png";
@@ -63,6 +63,42 @@ const AnimatedSection = ({ children, className = "" }: { children: React.ReactNo
 
 // Services data
 const services = [
+  {
+    icon: Hospital,
+    title: "Hospital Management System",
+    description: "Coordinate patient administration, appointments, billing, and hospital workflows in one system.",
+    features: ["Patient administration", "Appointments", "Billing workflows", "Operations overview"],
+  },
+  {
+    icon: UsersRound,
+    title: "HR Management System",
+    description: "Simplify employee records, leave, attendance, and everyday human-resources operations.",
+    features: ["Employee records", "Leave management", "Attendance tracking", "HR workflows"],
+  },
+  {
+    icon: Banknote,
+    title: "Loan Management System",
+    description: "Manage loan applications, repayments, and account workflows with a clear digital process.",
+    features: ["Loan applications", "Repayment tracking", "Account workflows", "Status monitoring"],
+  },
+  {
+    icon: Stethoscope,
+    title: "Clinic Management System",
+    description: "Organize clinic appointments, patient records, and administrative tasks in one place.",
+    features: ["Appointments", "Patient records", "Clinic administration", "Visit history"],
+  },
+  {
+    icon: Smile,
+    title: "Dental Management System",
+    description: "Keep dental appointments, patient information, and clinic operations organized.",
+    features: ["Dental appointments", "Patient records", "Treatment workflows", "Clinic operations"],
+  },
+  {
+    icon: Headset,
+    title: "Receptionist Management System",
+    description: "Streamline front-desk check-ins, visitor records, and reception workflows.",
+    features: ["Visitor check-in", "Front-desk records", "Reception workflow", "Visit overview"],
+  },
   {
     icon: Palette,
     title: "UI/UX Design",
@@ -216,7 +252,7 @@ const Services = () => {
             transition={{ duration: 0.6 }}
             className="inline-block px-4 py-2 rounded-full border border-border/50 bg-secondary/50 text-sm font-medium text-muted-foreground mb-8"
           >
-            Our Services
+            Business Management Systems
           </motion.span>
           
           <motion.h1 
@@ -225,8 +261,8 @@ const Services = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8"
           >
-            What We
-            <span className="gradient-text block">Create</span>
+            Business Systems
+            <span className="gradient-text block">Built for Your Work</span>
           </motion.h1>
           
           <motion.p 
@@ -235,7 +271,7 @@ const Services = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto"
           >
-            From concept to launch, we offer comprehensive digital services to transform your ideas into reality.
+            Practical management software for healthcare, finance, people operations, and reception teams.
           </motion.p>
         </div>
 
@@ -262,14 +298,15 @@ const Services = () => {
           <div className="text-center max-w-3xl mx-auto mb-20">
             <SectionBadge>Services</SectionBadge>
             <motion.h2 variants={fadeInUp} className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Everything You Need
+              Automated Systems First
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
-              We offer a full range of digital services to help your business thrive in the digital age.
+              Explore our core management platforms, followed by our established design and development services.
             </motion.p>
           </div>
 
           <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.h3 variants={fadeInUp} className="md:col-span-2 lg:col-span-3 font-display text-2xl font-semibold">Automated Management Systems</motion.h3>
             {services.map((service) => (
               <motion.div
                 key={service.title}

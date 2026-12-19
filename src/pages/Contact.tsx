@@ -181,7 +181,7 @@ const Contact = () => {
     {
       icon: Instagram,
       label: "Instagram",
-      value: "@drizzlai",
+      value: "View Instagram profile",
       href: "https://www.instagram.com/drizzlai/",
     },
   ];
