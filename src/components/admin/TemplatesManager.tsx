@@ -28,7 +28,7 @@ export const TemplatesManager = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("document_templates")
-        .select("id, name, doc_type, html, placeholder_schema, updated_at")
+        .select("id, name, doc_type, html, placeholder_schema, is_default, updated_at")
         .order("doc_type").order("name").limit(200);
       if (error) throw error;
       return data ?? [];
@@ -70,6 +70,18 @@ export const TemplatesManager = () => {
     },
     onSuccess: async (_data, id) => { await invalidate(); setConfirmDelete(""); if (form.id === id) setForm(emptyForm); toast.success("Template deleted."); },
     onError: (error: Error) => toast.error(error.message || "Could not delete the template."),
+  });
+
+  const makeDefault = useMutation({
+    mutationFn: async (template: { id: string; doc_type: DocType }) => {
+      // Only one template per document type can be the default, so the old one is cleared first.
+      const { error: clearError } = await supabase.from("document_templates").update({ is_default: false }).eq("doc_type", template.doc_type).eq("is_default", true);
+      if (clearError) throw clearError;
+      const { error } = await supabase.from("document_templates").update({ is_default: true }).eq("id", template.id);
+      if (error) throw error;
+    },
+    onSuccess: async () => { await invalidate(); toast.success("Default template updated."); },
+    onError: (error: Error) => toast.error(error.message || "Could not change the default template."),
   });
 
   const onSubmit = (event: FormEvent) => {
@@ -134,8 +146,9 @@ export const TemplatesManager = () => {
           <ul className="mt-4 space-y-2">
             {(templatesQuery.data ?? []).map((template) => (
               <li key={template.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-sm">
-                <div><p className="font-medium">{template.name}</p><p className="text-xs text-muted-foreground">{DOC_TYPES[template.doc_type].label} · {Array.isArray(template.placeholder_schema) ? template.placeholder_schema.length : 0} fields</p></div>
+                <div><p className="font-medium">{template.name}{template.is_default && <Badge className="ml-2">Default</Badge>}</p><p className="text-xs text-muted-foreground">{DOC_TYPES[template.doc_type].label} · {Array.isArray(template.placeholder_schema) ? template.placeholder_schema.length : 0} fields</p></div>
                 <div className="flex gap-1">
+                  {!template.is_default && <Button variant="ghost" size="sm" disabled={makeDefault.isPending} onClick={() => makeDefault.mutate(template)}>Make default</Button>}
                   <Button variant="ghost" size="sm" onClick={() => setForm({ id: template.id, name: template.name, docType: template.doc_type, html: template.html })}><Pencil className="mr-1 h-4 w-4" /> Edit</Button>
                   {confirmDelete === template.id
                     ? <Button variant="destructive" size="sm" disabled={remove.isPending} onClick={() => remove.mutate(template.id)}>Confirm delete</Button>

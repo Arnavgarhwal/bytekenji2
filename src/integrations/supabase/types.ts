@@ -21,6 +21,7 @@ export type Database = {
           doc_type: Database["public"]["Enums"]["document_type"]
           html: string
           id: string
+          is_default: boolean
           name: string
           placeholder_schema: NonNullable<Json>
           updated_at: string
@@ -32,6 +33,7 @@ export type Database = {
           doc_type: Database["public"]["Enums"]["document_type"]
           html: string
           id?: string
+          is_default?: boolean
           name: string
           placeholder_schema?: NonNullable<Json>
           updated_at?: string
@@ -42,6 +44,7 @@ export type Database = {
           doc_type?: Database["public"]["Enums"]["document_type"]
           html?: string
           id?: string
+          is_default?: boolean
           name?: string
           placeholder_schema?: NonNullable<Json>
           updated_at?: string

@@ -1,5 +1,6 @@
 # Current Tasks
 
+- Make the uploaded ByteKenji_Internship_Offer_Letter.pdf the default offer letter layout.
 - Fix admin sign-in for the first administrator on this remixed copy (no account existed in the new backend).
 - Document module: templates, offer letters, certificates, recommendation letters (no QR), public verification, dashboard, Add Staff header button.
 - Remix setup: DISCORD_WEBHOOK_URL and RESEND_API_KEY values need entering by the user.

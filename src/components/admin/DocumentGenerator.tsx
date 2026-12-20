@@ -27,7 +27,8 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const formRef = useRef<HTMLFormElement>(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(0, Math.floor(Number(searchParams.get("page"))) || 0);
-  const [templateId, setTemplateId] = useState("default");
+  // Until the user picks one, the template marked as default for this document type is used.
+  const [chosenTemplate, setTemplateId] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [editingId, setEditingId] = useState("");
@@ -40,12 +41,13 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const templatesQuery = useQuery({
     queryKey: ["document-templates", docType],
     queryFn: async () => {
-      const { data, error } = await supabase.from("document_templates").select("id, name, html").eq("doc_type", docType).order("name").limit(100);
+      const { data, error } = await supabase.from("document_templates").select("id, name, html, is_default").eq("doc_type", docType).order("name").limit(100);
       if (error) throw error;
       return data ?? [];
     },
   });
 
+  const templateId = chosenTemplate ?? templatesQuery.data?.find((template) => template.is_default)?.id ?? "builtin";
   const templateHtml = templatesQuery.data?.find((template) => template.id === templateId)?.html ?? config.defaultHtml;
   const fields = useMemo(() => mergeFields(config.coreFields, extractPlaceholders(templateHtml)), [config, templateHtml]);
   const wantsSignatory = fields.some((field) => /^(recommender|signatory)_name$|^signature$/.test(field.key));
@@ -114,6 +116,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
     setValues({});
     setConsent(false);
     setEditingId("");
+    setTemplateId(null);
     setFileKey((key) => key + 1);
   };
 
@@ -122,7 +125,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
       const formData = Object.fromEntries(fields.map((field) => [field.key, (values[field.key] ?? "").trim()]).filter(([, value]) => value !== ""));
       const row = {
         doc_type: docType,
-        template_id: templateId === "default" ? null : templateId,
+        template_id: templateId === "builtin" ? null : templateId,
         recipient_name: formData.recipient_name ?? "",
         form_data: formData,
         consent_confirmed: true,
@@ -184,7 +187,7 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
   const editDraft = (id: string) => rowAction(id, async () => {
     const { data, error } = await supabase.from("internship_documents").select("form_data, template_id").eq("id", id).single();
     if (error) throw error;
-    setTemplateId(data.template_id && templatesQuery.data?.some((template) => template.id === data.template_id) ? data.template_id : "default");
+    setTemplateId(data.template_id && templatesQuery.data?.some((template) => template.id === data.template_id) ? data.template_id : "builtin");
     setValues(data.form_data as Record<string, string>);
     setConsent(false);
     setEditingId(id);
@@ -259,8 +262,8 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
                 <Select value={templateId} onValueChange={setTemplateId}>
                   <SelectTrigger id="doc-template"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="default">ByteKenji default</SelectItem>
-                    {(templatesQuery.data ?? []).map((template) => <SelectItem key={template.id} value={template.id}>{template.name}</SelectItem>)}
+                    <SelectItem value="builtin">ByteKenji basic layout</SelectItem>
+                    {(templatesQuery.data ?? []).map((template) => <SelectItem key={template.id} value={template.id}>{template.name}{template.is_default ? " (default)" : ""}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>

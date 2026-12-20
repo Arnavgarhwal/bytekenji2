@@ -15,6 +15,13 @@
       "when": 1797675215624,
       "tag": "0001_bind_invited_account",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797740682908,
+      "tag": "0002_default_offer_letter_template",
+      "breakpoints": true
     }
   ]
 }
