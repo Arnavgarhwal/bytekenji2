@@ -146,7 +146,7 @@ export const TemplatesManager = () => {
           <ul className="mt-4 space-y-2">
             {(templatesQuery.data ?? []).map((template) => (
               <li key={template.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-sm">
-                <div><p className="font-medium">{template.name}{template.is_default && <Badge className="ml-2">Default</Badge>}</p><p className="text-xs text-muted-foreground">{DOC_TYPES[template.doc_type].label} · {Array.isArray(template.placeholder_schema) ? template.placeholder_schema.length : 0} fields</p></div>
+                <div><div className="font-medium">{template.name}{template.is_default && <Badge className="ml-2">Default</Badge>}</div><p className="text-xs text-muted-foreground">{DOC_TYPES[template.doc_type].label} · {Array.isArray(template.placeholder_schema) ? template.placeholder_schema.length : 0} fields</p></div>
                 <div className="flex gap-1">
                   {!template.is_default && <Button variant="ghost" size="sm" disabled={makeDefault.isPending} onClick={() => makeDefault.mutate(template)}>Make default</Button>}
                   <Button variant="ghost" size="sm" onClick={() => setForm({ id: template.id, name: template.name, docType: template.doc_type, html: template.html })}><Pencil className="mr-1 h-4 w-4" /> Edit</Button>

@@ -259,7 +259,8 @@ export const DocumentGenerator = ({ docType, isAdmin }: { docType: DocType; isAd
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="doc-template">Template</Label>
-                <Select value={templateId} onValueChange={setTemplateId}>
+                {/* Remounted once the saved templates arrive, so the chosen default shows its name. */}
+                <Select key={templatesQuery.isSuccess ? "loaded" : "loading"} value={templateId} onValueChange={setTemplateId}>
                   <SelectTrigger id="doc-template"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="builtin">ByteKenji basic layout</SelectItem>

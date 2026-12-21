@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { extractPlaceholders, fillTemplate, mergeFields } from "./templateParser";
-import { DOC_TYPES, buildSystemValues } from "./config";
+import { DOC_TYPES, buildSystemValues, publicSiteOrigin } from "./config";
 
 const noQr = { qrDataUrl: null, verificationUrl: null, verificationCode: null, referenceNo: "BK-LR-2026-AAAA1111" };
 const QR = "data:image/png;base64,AAAA";
@@ -58,6 +58,12 @@ describe("QR rules per document type", () => {
     expect(html).toBe("<div>||</div>");
     expect(DOC_TYPES.letter_of_recommendation.qr).toBe("none");
     expect(DOC_TYPES.letter_of_recommendation.defaultHtml).not.toMatch(/qr_code|verification_url|verification_code/);
+  });
+
+  it("never prints a preview or local address in a QR code", () => {
+    expect(publicSiteOrigin("http://localhost:8080")).toBe("https://bytekenji2.lovable.app");
+    expect(publicSiteOrigin("https://id-preview--abc.lovable.app")).toBe("https://bytekenji2.lovable.app");
+    expect(publicSiteOrigin("https://bytekenji.in")).toBe("https://bytekenji.in");
   });
 
   it("shows the QR image only when one was made", () => {

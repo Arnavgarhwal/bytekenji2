@@ -102,6 +102,15 @@ export const statusesFor = (docType: DocType): DocStatus[] =>
 
 export const isDocType = (value: string | null): value is DocType => !!value && value in DOC_TYPES;
 
+const PUBLISHED_SITE = "https://bytekenji2.lovable.app";
+
+/**
+ * The address printed in QR codes. Documents made from the editor preview must still open for
+ * outsiders, so preview and local addresses are swapped for the published site.
+ */
+export const publicSiteOrigin = (current: string = window.location.origin) =>
+  /localhost|127\.0\.0\.1|lovableproject\.com|id-preview--/.test(current) ? PUBLISHED_SITE : current;
+
 /** What the QR code and verification text of a document point to. The QR image itself is added by the caller. */
 export const buildSystemValues = (
   docType: DocType,

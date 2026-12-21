@@ -1,5 +1,5 @@
 import DOMPurify from "dompurify";
-import { DOC_TYPES, buildSystemValues, type DocType } from "./config";
+import { DOC_TYPES, buildSystemValues, publicSiteOrigin, type DocType } from "./config";
 import { fillTemplate } from "./templateParser";
 
 const PAGE_WIDTH_PX = 794;
@@ -17,7 +17,7 @@ export const buildDocumentHtml = async (
   templateHtml: string,
   values: Record<string, string>,
   doc: { reference_no: string; verification_code: string | null },
-  origin: string = window.location.origin,
+  origin: string = publicSiteOrigin(),
 ) => {
   const system = buildSystemValues(docType, doc, origin);
   if (DOC_TYPES[docType].qr !== "none" && system.verificationUrl) {
